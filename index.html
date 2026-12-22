@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent Ka — Hermes · Personal Agent บน Hermes Agent</title>
+<link rel="alternate" type="text/plain" href="llms.txt" title="LLM summary">
+<meta name="robots" content="index,follow">
 <meta name="description" content="Agent Ka — Hermes — Personal Agent บน Hermes Agent สร้างโดย Kamin Duangmala: ทีม 12 ที่นั่ง, หลายโมเดล, ทำงานอัตโนมัติบน VPS ตัวเอง">
 <style>
 @font-face{font-family:'Speedcraft';src:url('fonts/fc-speedcraft-italic.otf') format('opentype');font-display:swap;}
@@ -56,12 +58,13 @@ code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
   <div class="lang"><button id="bth" class="on" onclick="setLang('th')">ไทย</button><button id="ben" onclick="setLang('en')">English</button></div>
   <h1>Agent Ka — Hermes</h1>
   <p>Personal Agent บน Hermes Agent — ทำงานจริง 24 ชม. ด้วยทีม 12 ที่นั่ง</p>
+  <p style="margin-top:6px;font-size:13.5px">Open source: <a href="cb-breaker/">cb-breaker</a> — tiny SQLite API circuit breaker (Python · MIT)</p>
   <div class="creator">Created by Kamin Duangmala · สร้างโดย คามิน ดวงมาลา</div>
 </div></header>
 <main>
 
 <div id="th">
-<nav class="jump" aria-label="สำรวจหน้า"><a href="#seats">12 ที่นั่ง</a><span>·</span><a href="#b2b">Bot-to-Bot v2</a><span>·</span><a href="#skills">ทักษะ (91)</a><span>·</span><a href="#timeline">ไทม์ไลน์</a><span>·</span><a href="#limits">ข้อจำกัด</a><span>·</span><a href="agentka_vs_3.html">เปรียบเทียบ</a></nav>
+<nav class="jump" aria-label="สำรวจหน้า"><a href="#seats">12 ที่นั่ง</a><span>·</span><a href="#b2b">Bot-to-Bot v2</a><span>·</span><a href="#skills">ทักษะ (91)</a><span>·</span><a href="#timeline">ไทม์ไลน์</a><span>·</span><a href="#limits">ข้อจำกัด</a><span>·</span><a href="agentka_vs_3.html">เปรียบเทียบ</a><span>·</span><a href="cb-breaker/">Open Source</a></nav>
 <h2>ประวัติย่อ</h2>
 <div class="box">
 <p>Agent Ka — Hermes คือ personal agent ที่โตจาก Hermes Agent ตัวเดียวบน VPS เล็ก (1 vCPU · RAM 1.9 GB · ดิสก์ 13 GB) ขึ้นเป็น Personal OS</p>
@@ -200,7 +203,7 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
   <li><b>พ.ย. 2026</b> — เริ่ม Agent Ka บน Hermes Agent · ตั้งทีม 11 ที่นั่ง · กฎ ORDER + gate ตรวจตัวเลข/อักษร · multi-engine routing (groq / cer / cf / samba)</li>
   <li><b>16 พ.ย. 2026</b> — กฎทีม: HEAD CODING = samba (โค้ดยาก) · งานเบา = ฟรี (groq→cer→cf) · FRONTEND = gemini-4-hydrogen · ยุบงานค้นคว้าเข้ากับ RESEARCHER</li>
   <li><b>ธ.ค. 2026</b> — Money Guard realtime (MacroDroid webhook → Discord + Gmail) · Syncthing มือถือ↔VPS · FTS5 file search 302 docs · memory.db · backup AES-256 → Drive + restore test · eval 18 checks · Bot-to-Bot v2 · slip OCR · voice actions · tasks.db · cisco coach · daily brief · disk_check · cb.db</li>
-  <li><b>22 ธ.ค. 2026</b> — เปิดเว็บสาธารณะ "Agent Ka — Hermes" สองภาษา (ไทย/อังกฤษ) · ธีมน้ำเงิน-ดำ · ไฟล์ให้ AI อ่าน (llms.txt, JSON-LD, sitemap) · ย้ายไปโฮสต์บน GitHub Pages · ยืนยันโดเมนกับ Google Search Console 2 จุด + แจ้ง IndexNow · หน้าเทียบ 3 ตัว (Claude · ChatGPT) · เพิ่ม "จุดที่ยังไม่สมบูรณ์" + แถว Trade-offs · แผนภาพ SVG + Decision Card</li>
+  <li><b>22 ธ.ค. 2026</b> — เปิดเว็บสาธารณะ "Agent Ka — Hermes" สองภาษา (ไทย/อังกฤษ) · ธีมน้ำเงิน-ดำ · ไฟล์ให้ AI อ่าน (llms.txt, JSON-LD, sitemap) · ย้ายไปโฮสต์บน GitHub Pages · ยืนยันโดเมนกับ Google Search Console (property เดียว: GitHub Pages) + แจ้ง IndexNow · หน้าเทียบ 3 ตัว (Claude · ChatGPT) · เพิ่ม "จุดที่ยังไม่สมบูรณ์" + แถว Trade-offs · แผนภาพ SVG + Decision Card</li>
 </ul></div>
 
 
@@ -231,7 +234,7 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
 </div>
 
 <div id="en" style="display:none">
-<nav class="jump" aria-label="Page sections"><a href="#seats-en">12 Seats</a><span>·</span><a href="#b2b-en">Bot-to-Bot v2</a><span>·</span><a href="#skills-en">Skills (91)</a><span>·</span><a href="#timeline-en">Timeline</a><span>·</span><a href="#limits-en">Limitations</a><span>·</span><a href="agentka_vs_3.html">Compare</a></nav>
+<nav class="jump" aria-label="Page sections"><a href="#seats-en">12 Seats</a><span>·</span><a href="#b2b-en">Bot-to-Bot v2</a><span>·</span><a href="#skills-en">Skills (91)</a><span>·</span><a href="#timeline-en">Timeline</a><span>·</span><a href="#limits-en">Limitations</a><span>·</span><a href="agentka_vs_3.html">Compare</a><span>·</span><a href="cb-breaker/">Open Source</a></nav>
 <h2>Brief History</h2>
 <div class="box">
 <p>Agent Ka — Hermes is one personal agent that grew from a single Hermes Agent on a small VPS (1 vCPU · 1.9 GB RAM · 13 GB disk) into a Personal OS</p>
@@ -370,7 +373,7 @@ Reply : A or B</pre>
   <li><b>Nov 2026</b> — Agent Ka started on Hermes Agent · 11-seat team · ORDER rules + number/language gates · multi-engine routing (groq / cer / cf / samba)</li>
   <li><b>16 Nov 2026</b> — Team rules: HEAD CODING = samba (hard code) · light jobs = free (groq→cer→cf) · FRONTEND = gemini-4-hydrogen · research work consolidated into RESEARCHER</li>
   <li><b>Dec 2026</b> — Real-time Money Guard (MacroDroid webhook → Discord + Gmail) · Syncthing phone↔VPS · FTS5 file search 302 docs · memory.db · AES-256 backup → Drive + restore test · 18 eval checks · Bot-to-Bot v2 · slip OCR · voice actions · tasks.db · cisco coach · daily brief · disk_check · cb.db</li>
-  <li><b>22 Dec 2026</b> — Launched the public site "Agent Ka — Hermes" in Thai/English · dark-blue theme · AI-readable files (llms.txt, JSON-LD, sitemap) · hosted on GitHub Pages · domain verified in Google Search Console (2 properties) + IndexNow notice · 3-way comparison page (Claude · ChatGPT) · "Not Flawless Yet" + Trade-offs rows · SVG diagram + Decision Card example</li>
+  <li><b>22 Dec 2026</b> — Launched the public site "Agent Ka — Hermes" in Thai/English · dark-blue theme · AI-readable files (llms.txt, JSON-LD, sitemap) · hosted on GitHub Pages · domain verified in Google Search Console (single GitHub Pages property) + IndexNow notice · 3-way comparison page (Claude · ChatGPT) · "Not Flawless Yet" + Trade-offs rows · SVG diagram + Decision Card example</li>
 </ul></div>
 
 
