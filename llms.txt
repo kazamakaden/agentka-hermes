@@ -36,6 +36,6 @@ A: ได้ เริ่มจาก VPS เล็ก 1 vCPU 2GB + เก็บ
 
 ## เครื่องมือ/สิทธิ์
 - Google (Gmail · Drive · Calendar · Docs · Sheets · Contacts) 2 บัญชี
-- NotebookLM (bin/nlm.sh) import ไฟล์/PDF/ลิงก์เข้า notebook
+- NotebookLM — import ไฟล์/PDF/ลิงก์เข้า notebook (อ่าน/สรุป/ทำโน้ต)
 - Antigravity (agy CLI), Gemini (gemini-helium, gemini-4-hydrogen), DeepSeek Harness (dsh / dsh-pro) เมื่อเรียก
 - รับไฟล์นำเข้าทุกแบบ (PDF, รูป, zip, ฟอนต์, ข้อความ)

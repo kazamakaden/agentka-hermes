@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent Ka — Hermes · Personal Agent บน Hermes Agent</title>
-<meta name="description" content="Agent Ka — Hermes — Personal Agent บน Hermes Agent สร้างโดย Kamin Duangmala: ทีม 11 ที่นั่ง, หลายโมเดล, ทำงานอัตโนมัติบน VPS ตัวเอง">
+<meta name="description" content="Agent Ka — Hermes — Personal Agent บน Hermes Agent สร้างโดย Kamin Duangmala: ทีม 12 ที่นั่ง, หลายโมเดล, ทำงานอัตโนมัติบน VPS ตัวเอง">
 <style>
 @font-face{font-family:'Speedcraft';src:url('fonts/fc-speedcraft-italic.otf') format('opentype');font-display:swap;}
 @font-face{font-family:'Teoran';src:url('fonts/teoran.otf') format('opentype');font-display:swap;}
@@ -44,13 +44,14 @@ code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
 .lang button{cursor:pointer;background:#0b1424;color:var(--blue2);border:1px solid var(--blue);padding:5px 12px;border-radius:999px;font-size:13px;}
 .lang button.on{background:linear-gradient(135deg,#4c8dff,#1b4fa8);color:#021024;font-weight:700;}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}
+.dcard{background:#0b1424;border:1px solid var(--line);border-left:3px solid var(--blue);padding:12px 14px;margin:14px 0;overflow:auto;font:13px/1.55 ui-monospace,Consolas,monospace;color:#cfe0ff;white-space:pre-wrap;}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="lang"><button id="bth" class="on" onclick="setLang('th')">ไทย</button><button id="ben" onclick="setLang('en')">English</button></div>
   <h1>Agent Ka — Hermes</h1>
-  <p>Personal Agent บน Hermes Agent — ทำงานจริง 24 ชม. ด้วยทีม 11 ที่นั่ง</p>
+  <p>Personal Agent บน Hermes Agent — ทำงานจริง 24 ชม. ด้วยทีม 12 ที่นั่ง</p>
   <div class="creator">Created by Kamin Duangmala · สร้างโดย คามิน ดวงมาลา</div>
 </div></header>
 <main>
@@ -102,8 +103,49 @@ code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
   <li><b>Blackboard ไม่ใช่แชทยาว</b> — ส่งเฉพาะ goal · verified_facts · rejected · disagreement · draft</li>
   <li><b>NEED_TOOL interrupt</b> — บอทขอ tool กลางวงได้ ระบบรัน lookup แล้วเพิ่ม [F-T] ก่อนคุยต่อ</li>
   <li><b>Auto-distill</b> — consensus ถูกบันทึกลง memory.db เป็น decision</li>
-  <li><b>Decision Card</b> — ถ้าไม่ลงเอียง ส่ง A/B ให้เจ้าของเลือก</li>
+  <li><b>Decision Card</b> — ถ้าไม่ลงเอย ส่ง A/B ให้เจ้าของเลือก</li>
 </ul>
+
+<h2>Bot-to-Bot v2 — แผนภาพวงทำงาน</h2>
+<svg viewBox="0 0 900 190" role="img" aria-label="Bot-to-Bot v2 loop" style="width:100%;height:auto;margin:14px 0;background:#0b1424;border:1px solid #24406b;border-radius:8px">
+<defs><marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#4c8dff"/></marker></defs>
+<g font-family="Sarabun,Noto Sans Thai,sans-serif" font-size="12" fill="#e6eefc">
+  <rect x="10" y="36" width="160" height="78" rx="8" fill="#0e2342" stroke="#24406b"/>
+  <text x="90" y="58" text-anchor="middle" font-weight="700" fill="#9cc3ff">1 · Blind Round</text>
+  <text x="90" y="76" text-anchor="middle" font-size="10.5">แยกกันตอบ ไม่เห็นกัน</text>
+  <text x="90" y="92" text-anchor="middle" font-size="10.5">builder + critic</text>
+  <line x1="172" y1="75" x2="196" y2="75" stroke="#4c8dff" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="198" y="36" width="160" height="78" rx="8" fill="#0e2342" stroke="#24406b"/>
+  <text x="278" y="58" text-anchor="middle" font-weight="700" fill="#9cc3ff">2 · Blackboard [F#]</text>
+  <text x="278" y="76" text-anchor="middle" font-size="10.5">goal · facts · rejected</text>
+  <text x="278" y="92" text-anchor="middle" font-size="10.5">disagreement · draft</text>
+  <line x1="360" y1="75" x2="384" y2="75" stroke="#4c8dff" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="386" y="36" width="170" height="78" rx="8" fill="#0e2342" stroke="#24406b"/>
+  <text x="471" y="58" text-anchor="middle" font-weight="700" fill="#9cc3ff">3 · Red-Teamer</text>
+  <text x="471" y="76" text-anchor="middle" font-size="10.5">คนละตระกูลโมเดล</text>
+  <text x="471" y="92" text-anchor="middle" font-size="10.5">หาจุดพัง ≥2 ข้อ</text>
+  <line x1="558" y1="75" x2="582" y2="75" stroke="#4c8dff" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="584" y="36" width="140" height="78" rx="8" fill="#0e2342" stroke="#24406b"/>
+  <text x="654" y="58" text-anchor="middle" font-weight="700" fill="#9cc3ff">4 · NEED_TOOL</text>
+  <text x="654" y="76" text-anchor="middle" font-size="10.5">รัน lookup → [F-T]</text>
+  <text x="654" y="92" text-anchor="middle" font-size="10.5">แล้วคุยต่อ</text>
+  <line x1="726" y1="75" x2="750" y2="75" stroke="#4c8dff" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="752" y="36" width="140" height="78" rx="8" fill="#0e2342" stroke="#24406b"/>
+  <text x="822" y="58" text-anchor="middle" font-weight="700" fill="#9cc3ff">5 · Decision Card</text>
+  <text x="822" y="76" text-anchor="middle" font-size="10.5">consensus / A − B</text>
+  <path d="M822,114 C822,150 90,150 90,116" fill="none" stroke="#4c8dff" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+  <text x="456" y="168" text-anchor="middle" font-size="10.5" fill="#8ea3c2">fact-id lock · novelty guard (≤55% overlap) · budget cap → consensus → memory.db</text>
+</g></svg>
+<h2>Decision Card (ตัวอย่างจริง — ลบข้อมูลอ่อนไหวแล้ว)</h2>
+<pre class="dcard">DECISION CARD #D-12 · Bot-to-Bot v2
+Goal  : เก็บ log ของ cron กี่วันบนดิสก์ 13 GB
+Facts : [F1] log ≈ 2.1 MB/วัน · [F2] ดิสก์เหลือ 13.2 GB
+A) 7 วัน  — ใช้ดิสก์น้อย แต่ย้อนหลังไม่พอ
+B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม ≈ 0.06 GB
+กังวล : [CHALLENGE] ถ้า log โตเร็ว ปิดไม่ทัน
+สถานะ: deadlock → รอเจ้าของเลือก
+ตอบ   : A หรือ B</pre>
+
 
 <h2>Agent Ka ทำอะไรได้</h2>
 <div class="box">
@@ -125,7 +167,7 @@ code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
 <tr><th style="width:20%">ด้าน</th><th>สิ่งที่ช่วยได้</th></tr>
 <tr><td>เงิน</td><td>เงินเข้า-ออก realtime จากแจ้งเตือนมือถือ/Gmail · OCR สลิป-ใบเสร็จ · สรุปรายสัปดาห์เทียบ 4 สัปดาห์ · เตือนบิลครบกำหนด</td></tr>
 <tr><td>งาน / เอกสาร</td><td>brief รายวัน (Drive/Calendar/Gmail) · ค้นไฟล์ทั้งมือถือ+VPS (FTS5 ไทย-อังกฤษ) · คิวงานหลายขั้น tasks.db · PDF ไทย · ร่างข้อความ (ไม่ส่งเอง)</td></tr>
-<tr><td>วิจัย / เรียน</td><td>ค้นเว็บหลายแหล่ง → อ่าน/สรุป → รายงานไทยพร้อมอ้างอิง · import ไฟล์/ลิงก์เข้า NotebookLM (nlm.sh) เพื่ออ่านและทำโน้ต</td></tr>
+<tr><td>วิจัย / เรียน</td><td>ค้นเว็บหลายแหล่ง → อ่าน/สรุป → รายงานไทยพร้อมอ้างอิง · import ไฟล์/ลิงก์เข้า NotebookLM เพื่ออ่านและทำโน้ต</td></tr>
 <tr><td>โค้ด / เว็บ</td><td>CODER (samba) เขียนโค้ดยาก · FRONTEND (Antigravity) ทำหน้าเว็บ/UI · SANDBOX รันทดสอบ · GitHub + Pages</td></tr>
 <tr><td>ระบบ / VPS</td><td>แจ้งเตือน SSH login · ops watch HTTP/SSL · backup เข้ารหัส AES-256 ขึ้น Drive · disk/RAM check · circuit breaker</td></tr>
 <tr><td>รูปภาพ</td><td>สร้างรูปฟรี (pollinations / Cloudflare flux) · อ่านภาพ/สลิปด้วย vision</td></tr>
@@ -140,11 +182,11 @@ code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
 <span class="tag">Discord · LINE</span><span class="tag">รับไฟล์ทุกแบบ</span>
 </div>
 <div class="box"><ul>
-  <li><b>Google</b> — 2 บัญชี (default + udontech เมื่อเชื่อม) ใช้ Gmail/Drive/Calendar/Docs/Sheets/Contacts</li>
-  <li><b>NotebookLM</b> — import ไฟล์/PDF/ลิงก์เข้า notebook ผ่าน <code>bin/nlm.sh</code> · อ่าน/สรุป/ทำโน้ตต่อ</li>
+  <li><b>Google</b> — 2 บัญชี (บัญชีส่วนตัว + บัญชีงาน) ใช้ Gmail/Drive/Calendar/Docs/Sheets/Contacts</li>
+  <li><b>NotebookLM</b> — import ไฟล์/PDF/ลิงก์เข้า notebook · อ่าน/สรุป/ทำโน้ตต่อ</li>
   <li><b>Antigravity (agy CLI)</b> — FRONTEND seat สำหรับหน้าเว็บ/UI</li>
   <li><b>Gemini</b> — วิจัย/อ่านภาพ (gemini-helium, gemini-4-hydrogen) · <b>DeepSeek Harness (dsh / dsh-pro)</b> — เปิดเมื่อผู้ใช้เรียก</li>
-  <li><b>รับไฟล์นำเข้า</b> — PDF, รูปภาพ, zip, ฟอนต์, ข้อความ: ส่งเข้าแชทหรือ Syncthing <code>Document/Inbox</code> → จัดประเภทและบันทึกต่อ</li>
+  <li><b>รับไฟล์นำเข้า</b> — PDF, รูปภาพ, zip, ฟอนต์, ข้อความ: ส่งเข้าแชทหรือโฟลเดอร์ Inbox ที่ซิงก์จากมือถือ → จัดประเภทและบันทึกต่อ</li>
   <li><b>กติกาความปลอดภัย</b> — งานภายนอก/ลบไฟล์/ส่งอีเมล ต้องขออนุมัติก่อน · อีเมลทำเป็น draft เท่านั้น · ไม่แตะโฟลเดอร์มือถือโดยไม่สั่ง</li>
 </ul></div>
 <p style="margin-top:10px"><a href="agentka_vs_bots.html">Agent Ka vs Chat Bot (Claude · ChatGPT · Grok · Muse) →</a></p>
@@ -200,6 +242,47 @@ code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
   <li><b>Decision Card</b> — if deadlocked, the owner gets an A/B choice</li>
 </ul>
 
+<h2>Bot-to-Bot v2 — how the loop works</h2>
+<svg viewBox="0 0 900 190" role="img" aria-label="Bot-to-Bot v2 loop" style="width:100%;height:auto;margin:14px 0;background:#0b1424;border:1px solid #24406b;border-radius:8px">
+<defs><marker id="ar2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#4c8dff"/></marker></defs>
+<g font-family="Sarabun,Noto Sans Thai,sans-serif" font-size="12" fill="#e6eefc">
+  <rect x="10" y="36" width="160" height="78" rx="8" fill="#0e2342" stroke="#24406b"/>
+  <text x="90" y="58" text-anchor="middle" font-weight="700" fill="#9cc3ff">1 · Blind Round</text>
+  <text x="90" y="76" text-anchor="middle" font-size="10.5">แยกกันตอบ ไม่เห็นกัน</text>
+  <text x="90" y="92" text-anchor="middle" font-size="10.5">builder + critic</text>
+  <line x1="172" y1="75" x2="196" y2="75" stroke="#4c8dff" stroke-width="2" marker-end="url(#ar2)"/>
+  <rect x="198" y="36" width="160" height="78" rx="8" fill="#0e2342" stroke="#24406b"/>
+  <text x="278" y="58" text-anchor="middle" font-weight="700" fill="#9cc3ff">2 · Blackboard [F#]</text>
+  <text x="278" y="76" text-anchor="middle" font-size="10.5">goal · facts · rejected</text>
+  <text x="278" y="92" text-anchor="middle" font-size="10.5">disagreement · draft</text>
+  <line x1="360" y1="75" x2="384" y2="75" stroke="#4c8dff" stroke-width="2" marker-end="url(#ar2)"/>
+  <rect x="386" y="36" width="170" height="78" rx="8" fill="#0e2342" stroke="#24406b"/>
+  <text x="471" y="58" text-anchor="middle" font-weight="700" fill="#9cc3ff">3 · Red-Teamer</text>
+  <text x="471" y="76" text-anchor="middle" font-size="10.5">คนละตระกูลโมเดล</text>
+  <text x="471" y="92" text-anchor="middle" font-size="10.5">หาจุดพัง ≥2 ข้อ</text>
+  <line x1="558" y1="75" x2="582" y2="75" stroke="#4c8dff" stroke-width="2" marker-end="url(#ar2)"/>
+  <rect x="584" y="36" width="140" height="78" rx="8" fill="#0e2342" stroke="#24406b"/>
+  <text x="654" y="58" text-anchor="middle" font-weight="700" fill="#9cc3ff">4 · NEED_TOOL</text>
+  <text x="654" y="76" text-anchor="middle" font-size="10.5">รัน lookup → [F-T]</text>
+  <text x="654" y="92" text-anchor="middle" font-size="10.5">แล้วคุยต่อ</text>
+  <line x1="726" y1="75" x2="750" y2="75" stroke="#4c8dff" stroke-width="2" marker-end="url(#ar2)"/>
+  <rect x="752" y="36" width="140" height="78" rx="8" fill="#0e2342" stroke="#24406b"/>
+  <text x="822" y="58" text-anchor="middle" font-weight="700" fill="#9cc3ff">5 · Decision Card</text>
+  <text x="822" y="76" text-anchor="middle" font-size="10.5">consensus / A − B</text>
+  <path d="M822,114 C822,150 90,150 90,116" fill="none" stroke="#4c8dff" stroke-dasharray="5 4" marker-end="url(#ar2)"/>
+  <text x="456" y="168" text-anchor="middle" font-size="10.5" fill="#8ea3c2">fact-id lock · novelty guard (≤55% overlap) · budget cap → consensus → memory.db</text>
+</g></svg>
+<h2>Decision Card (real example, redacted)</h2>
+<pre class="dcard">DECISION CARD #D-12 · Bot-to-Bot v2
+Goal  : keep cron logs for 7 or 30 days on a 13 GB disk
+Facts : [F1] log ≈ 2.1 MB/day · [F2] disk free 13.2 GB
+A) 7 days  — saves disk, short history
+B) 30 days — full history, ~0.06 GB more
+Risk  : [CHALLENGE] logs could grow faster than budgeted
+State : deadlock → owner decides
+Reply : A or B</pre>
+
+
 <h2>What Agent Ka Can Do</h2>
 <div class="box">
 <span class="tag">real-time money in/out</span><span class="tag">slip OCR</span><span class="tag">SSH login alerts</span>
@@ -235,11 +318,11 @@ code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
 <span class="tag">Discord · LINE</span><span class="tag">Any file import</span>
 </div>
 <div class="box"><ul>
-  <li><b>Google</b> — two accounts (default + udontech when linked): Gmail/Drive/Calendar/Docs/Sheets/Contacts</li>
-  <li><b>NotebookLM</b> — import files/PDF/links into notebooks via <code>bin/nlm.sh</code>, read/summarise/take notes</li>
+  <li><b>Google</b> — two accounts (personal + work): Gmail/Drive/Calendar/Docs/Sheets/Contacts</li>
+  <li><b>NotebookLM</b> — import files/PDF/links into notebooks, read/summarise/take notes</li>
   <li><b>Antigravity (agy CLI)</b> — the FRONTEND seat for web pages/UI</li>
   <li><b>Gemini</b> — research/vision (gemini-helium, gemini-4-hydrogen) · <b>DeepSeek Harness (dsh / dsh-pro)</b> — invoked when the user calls it</li>
-  <li><b>File import</b> — PDF, images, zip, fonts, text: send in chat or drop into Syncthing <code>Document/Inbox</code> → classified and stored</li>
+  <li><b>File import</b> — PDF, images, zip, fonts, text: send in chat or drop into the phone-synced Inbox folder → classified and stored</li>
   <li><b>Safety rules</b> — external actions/file deletes/sending email need approval · email is draft-only · phone folders untouched unless told</li>
 </ul></div>
 <p style="margin-top:10px"><a href="agentka_vs_bots.html">Agent Ka vs Chat Bot (Claude · ChatGPT · Grok · Muse) →</a></p>
