@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog — Agent Ka — Hermes</title>
+<meta name="description" content="Changelog ของ Agent Ka — Hermes: อัปเดตสาธารณะรายเดือน พร้อมตัวเลขจริงจากระบบ (cost, eval)">
+<meta name="robots" content="index,follow">
+<link rel="alternate" type="text/plain" href="llms.txt" title="LLM summary">
+<style>
+@font-face{font-family:'Imagine';src:url('fonts/imagine.otf') format('opentype');font-display:swap;}
+:root{--bg:#04070f;--panel:#0b1424;--line:#24406b;--blue:#4c8dff;--blue2:#9cc3ff;--ink:#e6eefc;--muted:#8ea3c2;}
+*{box-sizing:border-box;}
+body{margin:0;background:radial-gradient(1100px 560px at 50% -10%,#102649 0%,#04070f 60%);color:var(--ink);font-family:'Sarabun','Noto Sans Thai',system-ui,sans-serif;line-height:1.65;}
+header{background:linear-gradient(135deg,#071022 0%,#12325f 50%,#071022 100%);border-bottom:1px solid var(--blue);padding:50px 18px 38px;}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px;}
+header h1{margin:0 0 8px;font-size:30px;font-weight:700;font-family:'Imagine','Sarabun',sans-serif;color:#9cc3ff;}
+header p{margin:0;color:#c7d6ef;font-size:15px;}
+main{max-width:920px;margin:0 auto;padding:24px 18px 60px;}
+h2{color:var(--blue2);font-size:21px;margin:30px 0 10px;padding-left:12px;border-left:3px solid var(--blue);}
+.box{background:var(--panel);border:1px solid var(--line);padding:16px 18px;margin:14px 0;}
+pre{background:#0b1424;border:1px solid var(--line);border-left:3px solid var(--blue);padding:12px 14px;overflow:auto;font:13px/1.55 ui-monospace,Consolas,monospace;color:#cfe0ff;}
+.muted{color:var(--muted);font-size:13.5px;}
+a{color:var(--blue2);text-decoration:none;border-bottom:1px solid var(--blue);}
+footer{border-top:1px solid var(--line);margin-top:38px;padding-top:14px;font-size:13px;color:var(--muted);}
+.lang{display:flex;gap:6px;margin-bottom:14px;}
+.lang button{cursor:pointer;background:#0b1424;color:var(--blue2);border:1px solid var(--blue);padding:5px 12px;border-radius:999px;font-size:13px;}
+.lang button.on{background:linear-gradient(135deg,#4c8dff,#1b4fa8);color:#021024;font-weight:700;}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="lang"><button id="bth" class="on" onclick="setLang('th')">ไทย</button><button id="ben" onclick="setLang('en')">English</button></div>
+  <h1>Changelog</h1>
+  <p id="sub">อัปเดตสาธารณะของ Agent Ka — Hermes · ตัวเลขจริงจากระบบ</p>
+</div></header>
+<main>
+<p class="muted"><a href="./">← Agent Ka — Hermes</a></p>
+
+<div id="th">
+<h2>v0.1 — 23 ธ.ค. 2026</h2>
+<div class="box"><ul>
+  <li><b>เปิดเว็บสาธารณะ</b> Agent Ka — Hermes (ไทย/อังกฤษ) บน GitHub Pages</li>
+  <li>หน้าเทียบ: <a href="agentka_vs_bots.html">vs Claude · ChatGPT · Grok · Muse</a> และ <a href="agentka_vs_3.html">หน้าเทียบ 3 ตัว</a></li>
+  <li>เพิ่ม "จุดที่ยังไม่สมบูรณ์", แถว Trade-offs, แถบนำทาง, แผนภาพ Bot-to-Bot v2 + Decision Card ตัวอย่าง</li>
+  <li>เพิ่มเนื้อหา: 12 ที่นั่ง (+ FRONTEND), ทักษะ 91 skills/14 หมวด, ไทม์ไลน์, สิทธิ์/เครื่องมือ</li>
+  <li>เปิด source: <a href="cb-breaker/">cb-breaker</a> — API circuit breaker (MIT)</li>
+  <li>ระบบหลังบ้าน: notify_router P0/P1/P2 · deadman switch · skill telemetry · proof card</li>
+  <li><b>เริ่ม 7-day burn-in:</b> 23–30 ธ.ค. 2026 (บันทึก friction ระหว่างใช้งานจริง)</li>
+</ul></div>
+<h2>สรุป 30 วัน (จาก proof card)</h2>
+<pre>LLM/API calls : 11 · success 82%
+API spend     : $0.0014
+Money txns    : 12
+Bot-to-Bot    : 16 transcripts / 5 boards
+Eval suite    : 18/18 passed</pre>
+<p class="muted">ทุกตัวเลขดึงจาก cost.db, money.db, bot_room.db, eval_ka.py โดยตรง</p>
+</div>
+
+<div id="en" style="display:none">
+<h2>v0.1 — 23 Dec 2026</h2>
+<div class="box"><ul>
+  <li><b>Public site launch</b> — Agent Ka — Hermes (Thai/English) on GitHub Pages</li>
+  <li>Comparison pages: <a href="agentka_vs_bots.html">vs Claude · ChatGPT · Grok · Muse</a> and the <a href="agentka_vs_3.html">3-way table</a></li>
+  <li>Added "Not Flawless Yet", Trade-offs rows, jump nav, Bot-to-Bot v2 SVG diagram + Decision Card example</li>
+  <li>Added content: 12 seats (+ FRONTEND), 91 skills / 14 categories, timeline, permissions &amp; tools</li>
+  <li>Open source: <a href="cb-breaker/">cb-breaker</a> — API circuit breaker (MIT)</li>
+  <li>Backend: notify_router P0/P1/P2 · dead-man switch · skill telemetry · proof card</li>
+  <li><b>7-day burn-in started:</b> 23–30 Dec 2026 (logging real-life friction)</li>
+</ul></div>
+<h2>30-day summary (from proof card)</h2>
+<pre>LLM/API calls : 11 · success 82%
+API spend     : $0.0014
+Money txns    : 12
+Bot-to-Bot    : 16 transcripts / 5 boards
+Eval suite    : 18/18 passed</pre>
+<p class="muted">All numbers pulled directly from cost.db, money.db, bot_room.db and eval_ka.py</p>
+</div>
+
+<footer>Agent Ka — Hermes · Created by Kamin Duangmala (คามิน ดวงมาลา) · changelog updated on milestones / monthly</footer>
+</main>
+<script>
+function setLang(l){
+  document.getElementById('th').style.display = (l==='th') ? '' : 'none';
+  document.getElementById('en').style.display = (l==='en') ? '' : 'none';
+  document.getElementById('bth').classList.toggle('on', l==='th');
+  document.getElementById('ben').classList.toggle('on', l==='en');
+  document.documentElement.lang = l;
+  try{ localStorage.setItem('agentka_lang', l); }catch(e){}
+}
+try{ const s = localStorage.getItem('agentka_lang'); if(s==='en') setLang('en'); }catch(e){}
+</script>
+</body>
+</html>
