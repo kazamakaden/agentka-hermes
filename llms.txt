@@ -39,3 +39,18 @@ A: ได้ เริ่มจาก VPS เล็ก 1 vCPU 2GB + เก็บ
 - NotebookLM — import ไฟล์/PDF/ลิงก์เข้า notebook (อ่าน/สรุป/ทำโน้ต)
 - Antigravity (agy CLI), Gemini (gemini-helium, gemini-4-hydrogen), DeepSeek Harness (dsh / dsh-pro) เมื่อเรียก
 - รับไฟล์นำเข้าทุกแบบ (PDF, รูป, zip, ฟอนต์, ข้อความ)
+
+
+## ทักษะ (Skills)
+- 91 skills · 14 หมวด · รวม superpowers plugin (จาก GitHub)
+- research (deep-research, competitor-news-monitor, arxiv) · productivity (google-workspace, thai-docx-report, pdf) · software-development (github, test-driven-development, systematic-debugging) · devops (docker-deploy, static-site-publishing) · data · media · web
+
+## Discord / ทีม / ข่าว
+- ทีมบอทคุยกันในช่อง #bot-team (เก็บประวัติย้อนหลัง)
+- ข่าวสาร: เฝ้าหลายแหล่ง → สรุปอ้างอิง → โพสต์ช่อง #new-agent
+- Webhook รับแจ้งเตือนเงินเข้า/ออก, SSH login → Discord/LINE
+
+## ไทม์ไลน์
+- พ.ย. 2026 เริ่ม Agent Ka + ทีม 11 ที่นั่ง + gate · 16 พ.ย. กฎ samba/FRONTEND
+- ธ.ค. 2026 เงิน realtime, Syncthing, FTS5, memory.db, backup AES, Bot-to-Bot v2, slip OCR, voice, tasks.db
+- 22 ธ.ค. 2026 เปิดเว็บ Agent Ka — Hermes (TH/EN) + GitHub Pages + GSC + IndexNow + หน้าเทียบ 3 ตัว
