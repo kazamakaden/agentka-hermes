@@ -45,6 +45,10 @@ code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
 .lang button.on{background:linear-gradient(135deg,#4c8dff,#1b4fa8);color:#021024;font-weight:700;}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}
 .dcard{background:#0b1424;border:1px solid var(--line);border-left:3px solid var(--blue);padding:12px 14px;margin:14px 0;overflow:auto;font:13px/1.55 ui-monospace,Consolas,monospace;color:#cfe0ff;white-space:pre-wrap;}
+.jump{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:13.5px;margin:12px 0 2px;padding:8px 12px;background:#0b1424;border:1px solid var(--line);border-radius:999px;}
+.jump a{border-bottom:none;color:var(--blue2);}
+.jump a:hover{color:#fff;text-decoration:underline;}
+.jump span{color:#3d5a86;}
 </style>
 </head>
 <body>
@@ -57,17 +61,16 @@ code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
 <main>
 
 <div id="th">
+<nav class="jump" aria-label="สำรวจหน้า"><a href="#seats">12 ที่นั่ง</a><span>·</span><a href="#b2b">Bot-to-Bot v2</a><span>·</span><a href="#skills">ทักษะ (91)</a><span>·</span><a href="#timeline">ไทม์ไลน์</a><span>·</span><a href="#limits">ข้อจำกัด</a><span>·</span><a href="agentka_vs_3.html">เปรียบเทียบ</a></nav>
 <h2>ประวัติย่อ</h2>
 <div class="box">
-<p>Agent Ka — Hermes เริ่มจาก Hermes Agent ตัวเดียวบน VPS เล็ก (1 vCPU · RAM 1.9 GB · ดิสก์ 13 GB) แล้วพัฒนาเป็น Personal OS:</p>
+<p>Agent Ka — Hermes คือ personal agent ที่โตจาก Hermes Agent ตัวเดียวบน VPS เล็ก (1 vCPU · RAM 1.9 GB · ดิสก์ 13 GB) ขึ้นเป็น Personal OS</p>
 <ul>
-  <li><b>พ.ย. 2026</b> — ตั้งทีม 11 ที่นั่ง + gate ตรวจตัวเลข/อักษรต่างภาษา</li>
-  <li><b>ธ.ค. 2026</b> — เงินเข้า-ออกอัตโนมัติ, Syncthing มือถือ ↔ VPS, FTS5, memory.db, backup เข้ารหัสขึ้น Drive, Bot-to-Bot v2</li>
-  <li><b>หลักการ</b> — ถูก (ใช้โมเดลฟรีก่อน) · ตรวจสอบได้ (ทุกตัวเลขมีที่มา) · ข้อมูลอยู่บนเครื่องตัวเอง</li>
+  <li><b>หลักการ 3 ข้อ</b> — ถูก (ใช้โมเดลฟรีก่อน) · ตรวจสอบได้ (ทุกตัวเลขมีที่มา) · ข้อมูลอยู่บนเครื่องตัวเอง</li>
 </ul>
 </div>
 
-<h2>ทีม 12 ที่นั่ง และโมเดลที่ใช้</h2>
+<h2 id="seats">ทีม 12 ที่นั่ง และโมเดลที่ใช้</h2>
 <table>
 <tr><th style="width:20%">ที่นั่ง</th><th style="width:40%">หน้าที่</th><th>โมเดล / เครื่องมือ</th></tr>
 <tr><td>PLANNER</td><td>วางแผน สั่งงาน ตรวจ gate</td><td>deepseek-flash</td></tr>
@@ -85,7 +88,7 @@ code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
 </table>
 <p class="muted">โมเดลที่ใช้: deepseek-flash · samba gpt-oss-120b · groq gpt-oss-120b · gemini-helium · cloudflare · cerebras<br>กติกาเงิน: samba ใช้เฉพาะงานโค้ด (cap 200 req/วัน ≈ $0.10/วัน)<br>รวม 12 ที่นั่ง (11 ที่นั่งหลัก + FRONTEND) + Red-Teamer ของ Bot-to-Bot v2 (คนละตระกูลโมเดล: gemini-helium / deepseek-chat) · ทุกตัวมี circuit breaker (cb.db) และ cost ledger (cost.db)</p>
 
-<h2>Chat กับบอท vs Agent-to-Agent</h2>
+<h2 id="compare">Chat กับบอท vs Agent-to-Agent</h2>
 <table>
 <tr><th style="width:26%">หัวข้อ</th><th style="width:37%">Chat กับบอททั่วไป</th><th class="our" style="width:37%">Agent Ka (agent-to-agent)</th></tr>
 <tr><td>ความจำ</td><td>จำได้แค่ในบทสนทนา</td><td>memory.db — person / project / decision / rule ข้ามวัน</td></tr>
@@ -96,7 +99,7 @@ code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
 <tr><td>ข้อมูล</td><td>อยู่บนคลาวด์ผู้ให้บริการ</td><td>อยู่บน VPS ของเราเอง — backup เข้ารหัสขึ้น Drive</td></tr>
 </table>
 
-<h2>Agent-to-Agent ทำได้ แต่ chat-to-bot ทำไม่ได้</h2>
+<h2 id="b2b">Agent-to-Agent ทำได้ แต่ chat-to-bot ทำไม่ได้</h2>
 <ul>
   <li><b>แยกบทบาทแล้วหักล้างกัน</b> — บอทหนึ่งเสนอ อีกตัวต้องหาจุดพัง ≥2 ข้อ ก่อนสรุป</li>
   <li><b>Fact-ID lock</b> — ตัวเลขที่ไม่มี [F#] หรือป้าย "(ต้องเช็ค)" ถูกเตือน/ตัดก่อนรอบถัดไป</li>
@@ -182,7 +185,7 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
   <li><b>Webhook</b> — รับแจ้งเตือน (เงินเข้า/ออก, SSH login, อุปกรณ์) → โพสต์อัตโนมัติใน Discord/LINE</li>
 </ul></div>
 
-<h2>ทักษะ (Skills)</h2>
+<h2 id="skills">ทักษะ (Skills)</h2>
 <div class="box">
 <p><b>91 skills · 14 หมวด</b> — รวม <b>superpowers</b> plugin (ติดตั้งจาก GitHub) + สกิลเฉพาะของ Agent Ka</p>
 <span class="tag">creative</span><span class="tag">research</span><span class="tag">productivity</span><span class="tag">software-development</span>
@@ -191,12 +194,12 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
 <p class="muted">ตัวอย่าง: deep-research · competitor-news-monitor · arxiv · google-workspace · thai-docx-report · pdf · github · test-driven-development · systematic-debugging · webapp-testing · docker-deploy · secret-handling · static-site-publishing · sql-databases · data-analysis · ffmpeg-media · youtube-content · web-scraping</p>
 </div>
 
-<h2>ไทม์ไลน์การพัฒนา (เริ่ม → วันนี้)</h2>
+<h2 id="timeline">ไทม์ไลน์การพัฒนา (เริ่ม → วันนี้)</h2>
 <div class="box"><ul>
   <li><b>พ.ย. 2026</b> — เริ่ม Agent Ka บน Hermes Agent · ตั้งทีม 11 ที่นั่ง · กฎ ORDER + gate ตรวจตัวเลข/อักษร · multi-engine routing (groq / cer / cf / samba)</li>
-  <li><b>16 พ.ย. 2026</b> — กฎทีม: HEAD CODING = samba (โค้ดยาก) · งานเบา = ฟรี (groq→cer→cf) · FRONTEND = gemini-4-hydrogen · ปลด DEEP-RESEARCH</li>
+  <li><b>16 พ.ย. 2026</b> — กฎทีม: HEAD CODING = samba (โค้ดยาก) · งานเบา = ฟรี (groq→cer→cf) · FRONTEND = gemini-4-hydrogen · ยุบงานค้นคว้าเข้ากับ RESEARCHER</li>
   <li><b>ธ.ค. 2026</b> — Money Guard realtime (MacroDroid webhook → Discord + Gmail) · Syncthing มือถือ↔VPS · FTS5 file search 302 docs · memory.db · backup AES-256 → Drive + restore test · eval 18 checks · Bot-to-Bot v2 · slip OCR · voice actions · tasks.db · cisco coach · daily brief · disk_check · cb.db</li>
-  <li><b>22 ธ.ค. 2026</b> — เปิดpublic "Agent Ka — Hermes": TH/EN · blue luxury · llms.txt + JSON-LD + sitemap · ขึ้น GitHub Pages · GSC verified 2 properties + IndexNow · หน้าเทียบ 3 ตัว (Claude · ChatGPT) · เพิ่ม "จุดที่ยังไม่สมบูรณ์" + Trade-offs · SVG diagram + Decision Card</li>
+  <li><b>22 ธ.ค. 2026</b> — เปิดเว็บสาธารณะ "Agent Ka — Hermes" สองภาษา (ไทย/อังกฤษ) · ธีมน้ำเงิน-ดำ · ไฟล์ให้ AI อ่าน (llms.txt, JSON-LD, sitemap) · ย้ายไปโฮสต์บน GitHub Pages · ยืนยันโดเมนกับ Google Search Console 2 จุด + แจ้ง IndexNow · หน้าเทียบ 3 ตัว (Claude · ChatGPT) · เพิ่ม "จุดที่ยังไม่สมบูรณ์" + แถว Trade-offs · แผนภาพ SVG + Decision Card</li>
 </ul></div>
 
 
@@ -216,7 +219,7 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
   <li><b>กติกาความปลอดภัย</b> — งานภายนอก/ลบไฟล์/ส่งอีเมล ต้องขออนุมัติก่อน · อีเมลทำเป็น draft เท่านั้น · ไม่แตะโฟลเดอร์มือถือโดยไม่สั่ง</li>
 </ul></div>
 
-<h2>จุดที่ยังไม่สมบูรณ์</h2>
+<h2 id="limits">จุดที่ยังไม่สมบูรณ์</h2>
 <div class="box"><ul>
   <li><b>VPS เล็ก</b> (1 vCPU / RAM 1.9 GB / ดิสก์ 13 GB) — รันโมเดลใหญ่ในเครื่องไม่ได้ และทำงานหนักพร้อมกันหลายงานไม่ไหว</li>
   <li><b>พึ่งพา API/โควตา</b> — ผู้ให้บริการฟรี/ถูกอาจโดน 401/429 ได้ (มี cb.db สลับตัวช่วย แต่ไม่ได้กันได้ทุกกรณี)</li>
@@ -227,17 +230,16 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
 </div>
 
 <div id="en" style="display:none">
+<nav class="jump" aria-label="Page sections"><a href="#seats-en">12 Seats</a><span>·</span><a href="#b2b-en">Bot-to-Bot v2</a><span>·</span><a href="#skills-en">Skills (91)</a><span>·</span><a href="#timeline-en">Timeline</a><span>·</span><a href="#limits-en">Limitations</a><span>·</span><a href="agentka_vs_3.html">Compare</a></nav>
 <h2>Brief History</h2>
 <div class="box">
-<p>Agent Ka started as a single Hermes Agent on a small VPS (1 vCPU · 1.9 GB RAM · 13 GB disk) and grew into a Personal OS:</p>
+<p>Agent Ka — Hermes is one personal agent that grew from a single Hermes Agent on a small VPS (1 vCPU · 1.9 GB RAM · 13 GB disk) into a Personal OS</p>
 <ul>
-  <li><b>Nov 2026</b> — 11-seat team + gates for numbers / foreign characters</li>
-  <li><b>Dec 2026</b> — real-time money in/out, Syncthing phone ↔ VPS, FTS5 search, memory.db, encrypted backup to Drive, Bot-to-Bot v2</li>
-  <li><b>Principles</b> — cheap (free models first) · verifiable (every number has a source) · private (data stays on our own machine)</li>
+  <li><b>Three principles</b> — cheap (free models first) · verifiable (every number has a source) · private (data stays on our own machine)</li>
 </ul>
 </div>
 
-<h2>12 Seats and the Models They Use</h2>
+<h2 id="seats-en">12 Seats and the Models They Use</h2>
 <table>
 <tr><th style="width:20%">Seat</th><th style="width:40%">Role</th><th>Model / Tool</th></tr>
 <tr><td>PLANNER</td><td>Plan, dispatch, gate checks</td><td>deepseek-flash</td></tr>
@@ -255,7 +257,7 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
 </table>
 <p class="muted">Models used: deepseek-flash · samba gpt-oss-120b · groq gpt-oss-120b · gemini-helium · cloudflare · cerebras<br>Money rule: samba is code-only (cap 200 req/day ≈ $0.10/day)<br>12 seats total (11 core + FRONTEND) + the Bot-to-Bot v2 Red-Teamer (different model family: gemini-helium / deepseek-chat) · every engine has a circuit breaker (cb.db) and a cost ledger (cost.db)</p>
 
-<h2>Chat with a Bot vs Agent-to-Agent</h2>
+<h2 id="compare-en">Chat with a Bot vs Agent-to-Agent</h2>
 <table>
 <tr><th style="width:26%">Aspect</th><th style="width:37%">Typical chat bot</th><th class="our" style="width:37%">Agent Ka (agent-to-agent)</th></tr>
 <tr><td>Memory</td><td>Only within the chat session</td><td>memory.db — person / project / decision / rule across days</td></tr>
@@ -266,7 +268,7 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
 <tr><td>Data</td><td>Provider cloud</td><td>Our own VPS — encrypted backup to Drive</td></tr>
 </table>
 
-<h2>What Agent-to-Agent Can Do That Chat-to-Bot Cannot</h2>
+<h2 id="b2b-en">What Agent-to-Agent Can Do That Chat-to-Bot Cannot</h2>
 <ul>
   <li><b>Role split &amp; cross-challenge</b> — one bot proposes, another must find ≥2 failure modes before any conclusion</li>
   <li><b>Fact-ID lock</b> — numbers without [F#] or a "(check)" tag are flagged or dropped before the next turn</li>
@@ -352,7 +354,7 @@ Reply : A or B</pre>
   <li><b>Webhook</b> — inbound alerts (money in/out, SSH login, device) → posted automatically to Discord/LINE</li>
 </ul></div>
 
-<h2>Skills</h2>
+<h2 id="skills-en">Skills</h2>
 <div class="box">
 <p><b>91 skills · 14 categories</b> — including the <b>superpowers</b> plugin (installed from GitHub) plus Agent Ka's own skills</p>
 <span class="tag">creative</span><span class="tag">research</span><span class="tag">productivity</span><span class="tag">software-development</span>
@@ -361,12 +363,12 @@ Reply : A or B</pre>
 <p class="muted">Examples: deep-research · competitor-news-monitor · arxiv · google-workspace · thai-docx-report · pdf · github · test-driven-development · systematic-debugging · webapp-testing · docker-deploy · secret-handling · static-site-publishing · sql-databases · data-analysis · ffmpeg-media · youtube-content · web-scraping</p>
 </div>
 
-<h2>Build Timeline (start → today)</h2>
+<h2 id="timeline-en">Build Timeline (start → today)</h2>
 <div class="box"><ul>
   <li><b>Nov 2026</b> — Agent Ka started on Hermes Agent · 11-seat team · ORDER rules + number/language gates · multi-engine routing (groq / cer / cf / samba)</li>
-  <li><b>16 Nov 2026</b> — Team rules: HEAD CODING = samba (hard code) · light jobs = free (groq→cer→cf) · FRONTEND = gemini-4-hydrogen · DEEP-RESEARCH retired</li>
+  <li><b>16 Nov 2026</b> — Team rules: HEAD CODING = samba (hard code) · light jobs = free (groq→cer→cf) · FRONTEND = gemini-4-hydrogen · research work consolidated into RESEARCHER</li>
   <li><b>Dec 2026</b> — Real-time Money Guard (MacroDroid webhook → Discord + Gmail) · Syncthing phone↔VPS · FTS5 file search 302 docs · memory.db · AES-256 backup → Drive + restore test · 18 eval checks · Bot-to-Bot v2 · slip OCR · voice actions · tasks.db · cisco coach · daily brief · disk_check · cb.db</li>
-  <li><b>22 Dec 2026</b> — Public site "Agent Ka — Hermes": TH/EN · blue luxury · llms.txt + JSON-LD + sitemap · moved to GitHub Pages · GSC verified 2 properties + IndexNow · 3-way comparison page (Claude · ChatGPT) · "Not Flawless Yet" + Trade-offs · SVG diagram + Decision Card</li>
+  <li><b>22 Dec 2026</b> — Launched the public site "Agent Ka — Hermes" in Thai/English · dark-blue theme · AI-readable files (llms.txt, JSON-LD, sitemap) · hosted on GitHub Pages · domain verified in Google Search Console (2 properties) + IndexNow notice · 3-way comparison page (Claude · ChatGPT) · "Not Flawless Yet" + Trade-offs rows · SVG diagram + Decision Card example</li>
 </ul></div>
 
 
@@ -386,7 +388,7 @@ Reply : A or B</pre>
   <li><b>Safety rules</b> — external actions/file deletes/sending email need approval · email is draft-only · phone folders untouched unless told</li>
 </ul></div>
 
-<h2>Not Flawless Yet</h2>
+<h2 id="limits-en">Not Flawless Yet</h2>
 <div class="box"><ul>
   <li><b>Small VPS</b> (1 vCPU / 1.9 GB RAM / 13 GB disk) — cannot run large local models or several heavy tasks in parallel</li>
   <li><b>API/quota reliance</b> — free/cheap providers can hit 401/429 limits (mitigated by cb.db failover, not immune)</li>
