@@ -57,6 +57,13 @@ details.fold>summary::before{content:"▸ ";color:var(--blue);}
 details.fold[open]>summary::before{content:"▾ ";}
 details.fold[open]>summary{margin-bottom:8px;}
 details.fold table{margin-top:6px;}
+.thread{background:#313338;border:1px solid #1f2024;border-radius:8px;padding:10px 12px;margin:12px 0;color:#dbdee1;}
+.thread .msg{display:flex;gap:9px;margin:8px 0;}
+.thread .av{width:28px;height:28px;border-radius:50%;background:#4c8dff;color:#021024;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:12px;flex:0 0 28px;}
+.thread .mn{font-weight:700;margin-right:6px;}
+.thread .tx{font-size:13.5px;color:#dbdee1;}
+.thread .c1{color:#7cc4ff}.thread .c2{color:#f0b37e}.thread .c3{color:#c9a0ff}.thread .c4{color:#ff9b9b}
+.takeaway{color:var(--blue2);font-size:14.5px;margin:-8px 0 12px;}
 </style>
 </head>
 <body>
@@ -177,6 +184,7 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
 | turns  | 4 | 8 |
 | cost   | $0.0008 | $0.0011 |</pre>
 </div>
+<p class="takeaway">↳ รีวิวลึกขึ้น 2 เท่า (rounds 1→2, turns 4→8) เพิ่มต้นทุนเพียง +$0.0003 — replay_room ใช้ tune เกต/โมเดลได้แบบวัดผลได้</p>
 <p class="muted">ตัวอย่างที่ลบข้อมูลอ่อนไหวแล้ว — เลขบัญชี/ข้อความจริงถูกตัด</p>
 
 <details class="fold"><summary>Quick start — minimal 3-seat version (ทำเองได้)</summary>
@@ -189,6 +197,16 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
 </ol>
 <p class="muted">ไฟล์ตั้งต้น: <a href="cb-breaker/">cb-breaker</a> · รุ่นเต็มคือหน้านี้</p>
 </details>
+
+
+<h2>ตัวอย่าง Bot-to-Bot thread (redacted)</h2>
+<div class="thread">
+  <div class="msg"><div class="av">L</div><div><span class="mn c1">Luna</span><span class="tx">DELTA: เก็บ backup แบบ hybrid — local disk + Google Drive · CHALLENGE: Drive มีค่าแบนด์วิดท์/โควตา, local disk เป็น single point · CONFIDENCE: HIGH</span></div></div>
+  <div class="msg"><div class="av">G</div><div><span class="mn c2">Geo</span><span class="tx">DELTA: เก็บสำเนา local เพื่อกู้เร็ว แล้วซิงก์ขึ้น Drive อัตโนมัติ · CHALLENGE: ต้องเช็คโควตา API และเวลา restore</span></div></div>
+  <div class="msg"><div class="av">A</div><div><span class="mn c3">Ami</span><span class="tx">DELTA: NONE · CHALLENGE: ถ้าพึ่งแหล่งเดียวเสียหายได้ · FACT_REFS: [F1][F2] · CONFIDENCE: HIGH · NEXT: ทำสคริปต์สำรอง + ทดสอบ restore</span></div></div>
+  <div class="msg"><div class="av">R</div><div><span class="mn c4">Red-Teamer</span><span class="tx">⚠ ยังไม่ควรสรุป — ยังไม่มีขนาดข้อมูลจริง / RPO-RTO / โควตา Drive · ACTION: NEED_TOOL</span></div></div>
+</div>
+<p class="muted">thread จริงจากห้อง Bot-to-Bot (bot_room.db) — ตัดข้อความยาวและข้อมูลภายในออกแล้ว</p>
 
 <h2>Agent Ka ทำอะไรได้</h2>
 <div class="box">
@@ -392,6 +410,7 @@ Reply : A or B</pre>
 | turns  | 4 | 8 |
 | cost   | $0.0008 | $0.0011 |</pre>
 </div>
+<p class="takeaway">↳ 2× deeper review for just +$0.0003 — replay_room lets us tune gates/models with measurable deltas</p>
 <p class="muted">Samples are scrubbed — account numbers and real messages are trimmed</p>
 
 <details class="fold"><summary>Quick start — minimal 3-seat version (build it yourself)</summary>
@@ -404,6 +423,16 @@ Reply : A or B</pre>
 </ol>
 <p class="muted">Starter file: <a href="cb-breaker/">cb-breaker</a> · the full build is this page</p>
 </details>
+
+
+<h2>Bot-to-Bot thread sample (redacted)</h2>
+<div class="thread">
+  <div class="msg"><div class="av">L</div><div><span class="mn c1">Luna</span><span class="tx">DELTA: hybrid backup — local disk + Google Drive · CHALLENGE: Drive bandwidth/quota, local disk is a single point · CONFIDENCE: HIGH</span></div></div>
+  <div class="msg"><div class="av">G</div><div><span class="mn c2">Geo</span><span class="tx">DELTA: keep a local copy for fast restore, auto-sync to Drive · CHALLENGE: check API quota and restore time</span></div></div>
+  <div class="msg"><div class="av">A</div><div><span class="mn c3">Ami</span><span class="tx">DELTA: NONE · CHALLENGE: a single source can fail · FACT_REFS: [F1][F2] · CONFIDENCE: HIGH · NEXT: write backup script + restore test</span></div></div>
+  <div class="msg"><div class="av">R</div><div><span class="mn c4">Red-Teamer</span><span class="tx">⚠ do not conclude yet — actual data size / RPO-RTO / Drive quota missing · ACTION: NEED_TOOL</span></div></div>
+</div>
+<p class="muted">Real thread from the Bot-to-Bot room (bot_room.db) — long text and internal details trimmed</p>
 
 <h2>What Agent Ka Can Do</h2>
 <div class="box">
