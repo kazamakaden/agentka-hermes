@@ -66,7 +66,7 @@ code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
 </ul>
 </div>
 
-<h2>ทีม 11 ที่นั่ง และโมเดลที่ใช้</h2>
+<h2>ทีม 12 ที่นั่ง และโมเดลที่ใช้</h2>
 <table>
 <tr><th style="width:20%">ที่นั่ง</th><th style="width:40%">หน้าที่</th><th>โมเดล / เครื่องมือ</th></tr>
 <tr><td>PLANNER</td><td>วางแผน สั่งงาน ตรวจ gate</td><td>deepseek-flash</td></tr>
@@ -80,8 +80,9 @@ code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
 <tr><td>SANDBOX</td><td>รัน/ทดสอบในคอนเทนเนอร์</td><td>Docker</td></tr>
 <tr><td>RESEARCHER</td><td>วิจัย/เรียบเรียงไทย + อ้างอิง</td><td>Gemini → Groq → DeepSeek (failover)</td></tr>
 <tr><td>WRITER</td><td>พาดหัว/ข้อความขาย</td><td>Groq → Gemini</td></tr>
+<tr><td>FRONTEND</td><td>หน้าเว็บ / UI (HTML, CSS, React, Tailwind)</td><td>Antigravity (agy CLI) · gemini-4-hydrogen (สำรอง deepseek-v4-pro)</td></tr>
 </table>
-<p class="muted">โมเดลที่ใช้: deepseek-flash · samba gpt-oss-120b · groq gpt-oss-120b · gemini-helium · cloudflare · cerebras<br>กติกาเงิน: samba ใช้เฉพาะงานโค้ด (cap 200 req/วัน ≈ $0.10/วัน)<br>รวม 11 ที่นั่ง + Red-Teamer ของ Bot-to-Bot v2 (คนละตระกูลโมเดล: gemini-helium / deepseek-chat) · ทุกตัวมี circuit breaker (cb.db) และ cost ledger (cost.db)</p>
+<p class="muted">โมเดลที่ใช้: deepseek-flash · samba gpt-oss-120b · groq gpt-oss-120b · gemini-helium · cloudflare · cerebras<br>กติกาเงิน: samba ใช้เฉพาะงานโค้ด (cap 200 req/วัน ≈ $0.10/วัน)<br>รวม 12 ที่นั่ง (11 ที่นั่งหลัก + FRONTEND) + Red-Teamer ของ Bot-to-Bot v2 (คนละตระกูลโมเดล: gemini-helium / deepseek-chat) · ทุกตัวมี circuit breaker (cb.db) และ cost ledger (cost.db)</p>
 
 <h2>Chat กับบอท vs Agent-to-Agent</h2>
 <table>
@@ -118,6 +119,34 @@ code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
   <li>Bot-to-Bot v2: ทีมบอทคุยกันบน blackboard ผลตรวจสอบได้ + บันทึก decision</li>
 </ul>
 </div>
+
+<h2>Agent Ka ช่วยเรื่องอะไรในชีวิต</h2>
+<table>
+<tr><th style="width:20%">ด้าน</th><th>สิ่งที่ช่วยได้</th></tr>
+<tr><td>เงิน</td><td>เงินเข้า-ออก realtime จากแจ้งเตือนมือถือ/Gmail · OCR สลิป-ใบเสร็จ · สรุปรายสัปดาห์เทียบ 4 สัปดาห์ · เตือนบิลครบกำหนด</td></tr>
+<tr><td>งาน / เอกสาร</td><td>brief รายวัน (Drive/Calendar/Gmail) · ค้นไฟล์ทั้งมือถือ+VPS (FTS5 ไทย-อังกฤษ) · คิวงานหลายขั้น tasks.db · PDF ไทย · ร่างข้อความ (ไม่ส่งเอง)</td></tr>
+<tr><td>วิจัย / เรียน</td><td>ค้นเว็บหลายแหล่ง → อ่าน/สรุป → รายงานไทยพร้อมอ้างอิง · import ไฟล์/ลิงก์เข้า NotebookLM (nlm.sh) เพื่ออ่านและทำโน้ต</td></tr>
+<tr><td>โค้ด / เว็บ</td><td>CODER (samba) เขียนโค้ดยาก · FRONTEND (Antigravity) ทำหน้าเว็บ/UI · SANDBOX รันทดสอบ · GitHub + Pages</td></tr>
+<tr><td>ระบบ / VPS</td><td>แจ้งเตือน SSH login · ops watch HTTP/SSL · backup เข้ารหัส AES-256 ขึ้น Drive · disk/RAM check · circuit breaker</td></tr>
+<tr><td>รูปภาพ</td><td>สร้างรูปฟรี (pollinations / Cloudflare flux) · อ่านภาพ/สลิปด้วย vision</td></tr>
+<tr><td>ท่องเที่ยว / อย่างอื่น</td><td>เก็บโน้ต/แผนเที่ยวเป็นไฟล์สรุป · เตือนปฏิทิน · จดบันทึกจากข้อความ/เสียง</td></tr>
+</table>
+
+<h2>สิทธิ์และเครื่องมือที่เรียกใช้ได้</h2>
+<div class="box">
+<span class="tag">Google: Gmail · Drive · Calendar · Docs · Sheets · Contacts</span><span class="tag">NotebookLM</span>
+<span class="tag">Antigravity (agy)</span><span class="tag">Gemini</span><span class="tag">DeepSeek Harness (dsh)</span>
+<span class="tag">Brave Search</span><span class="tag">Docker Sandbox</span><span class="tag">GitHub</span>
+<span class="tag">Discord · LINE</span><span class="tag">รับไฟล์ทุกแบบ</span>
+</div>
+<div class="box"><ul>
+  <li><b>Google</b> — 2 บัญชี (default + udontech เมื่อเชื่อม) ใช้ Gmail/Drive/Calendar/Docs/Sheets/Contacts</li>
+  <li><b>NotebookLM</b> — import ไฟล์/PDF/ลิงก์เข้า notebook ผ่าน <code>bin/nlm.sh</code> · อ่าน/สรุป/ทำโน้ตต่อ</li>
+  <li><b>Antigravity (agy CLI)</b> — FRONTEND seat สำหรับหน้าเว็บ/UI</li>
+  <li><b>Gemini</b> — วิจัย/อ่านภาพ (gemini-helium, gemini-4-hydrogen) · <b>DeepSeek Harness (dsh / dsh-pro)</b> — เปิดเมื่อผู้ใช้เรียก</li>
+  <li><b>รับไฟล์นำเข้า</b> — PDF, รูปภาพ, zip, ฟอนต์, ข้อความ: ส่งเข้าแชทหรือ Syncthing <code>Document/Inbox</code> → จัดประเภทและบันทึกต่อ</li>
+  <li><b>กติกาความปลอดภัย</b> — งานภายนอก/ลบไฟล์/ส่งอีเมล ต้องขออนุมัติก่อน · อีเมลทำเป็น draft เท่านั้น · ไม่แตะโฟลเดอร์มือถือโดยไม่สั่ง</li>
+</ul></div>
 <p style="margin-top:10px"><a href="agentka_vs_bots.html">Agent Ka vs Chat Bot (Claude · ChatGPT · Grok · Muse) →</a></p>
 </div>
 
@@ -132,7 +161,7 @@ code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
 </ul>
 </div>
 
-<h2>11 Seats and the Models They Use</h2>
+<h2>12 Seats and the Models They Use</h2>
 <table>
 <tr><th style="width:20%">Seat</th><th style="width:40%">Role</th><th>Model / Tool</th></tr>
 <tr><td>PLANNER</td><td>Plan, dispatch, gate checks</td><td>deepseek-flash</td></tr>
@@ -146,8 +175,9 @@ code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
 <tr><td>SANDBOX</td><td>Run / test in container</td><td>Docker</td></tr>
 <tr><td>RESEARCHER</td><td>Research &amp; Thai report writing</td><td>Gemini → Groq → DeepSeek (failover)</td></tr>
 <tr><td>WRITER</td><td>Headlines / sales copy</td><td>Groq → Gemini</td></tr>
+<tr><td>FRONTEND</td><td>Web pages / UI (HTML, CSS, React, Tailwind)</td><td>Antigravity (agy CLI) · gemini-4-hydrogen (fallback deepseek-v4-pro)</td></tr>
 </table>
-<p class="muted">Models used: deepseek-flash · samba gpt-oss-120b · groq gpt-oss-120b · gemini-helium · cloudflare · cerebras<br>Money rule: samba is code-only (cap 200 req/day ≈ $0.10/day)<br>11 seats total + the Bot-to-Bot v2 Red-Teamer (different model family: gemini-helium / deepseek-chat) · every engine has a circuit breaker (cb.db) and a cost ledger (cost.db)</p>
+<p class="muted">Models used: deepseek-flash · samba gpt-oss-120b · groq gpt-oss-120b · gemini-helium · cloudflare · cerebras<br>Money rule: samba is code-only (cap 200 req/day ≈ $0.10/day)<br>12 seats total (11 core + FRONTEND) + the Bot-to-Bot v2 Red-Teamer (different model family: gemini-helium / deepseek-chat) · every engine has a circuit breaker (cb.db) and a cost ledger (cost.db)</p>
 
 <h2>Chat with a Bot vs Agent-to-Agent</h2>
 <table>
@@ -184,6 +214,34 @@ code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
   <li>Bot-to-Bot v2: team debates on a blackboard with verifiable outcomes + saved decisions</li>
 </ul>
 </div>
+
+<h2>What Agent Ka Helps With in Life</h2>
+<table>
+<tr><th style="width:20%">Area</th><th>What it does</th></tr>
+<tr><td>Money</td><td>Real-time money in/out from phone notifications/Gmail · slip-receipt OCR · weekly summary vs 4-week average · bill due reminders</td></tr>
+<tr><td>Work / documents</td><td>Daily brief (Drive/Calendar/Gmail) · full-text search across phone+VPS (FTS5 Thai-English) · tasks.db multi-step queue · Thai PDF · message drafts (never auto-send)</td></tr>
+<tr><td>Research / study</td><td>Multi-source web search → read/summarise → Thai report with citations · import files/links into NotebookLM (nlm.sh)</td></tr>
+<tr><td>Code / web</td><td>CODER (samba) for hard code · FRONTEND (Antigravity) for pages/UI · SANDBOX testing · GitHub + Pages</td></tr>
+<tr><td>System / VPS</td><td>SSH login alerts · ops watch HTTP/SSL · AES-256 encrypted backup to Drive · disk/RAM checks · circuit breaker</td></tr>
+<tr><td>Images</td><td>Free image generation (pollinations / Cloudflare flux) · vision reading of photos and slips</td></tr>
+<tr><td>Travel / other</td><td>Trip notes/summary files · calendar reminders · notes from text or voice</td></tr>
+</table>
+
+<h2>Permissions and Tools It Can Call</h2>
+<div class="box">
+<span class="tag">Google: Gmail · Drive · Calendar · Docs · Sheets · Contacts</span><span class="tag">NotebookLM</span>
+<span class="tag">Antigravity (agy)</span><span class="tag">Gemini</span><span class="tag">DeepSeek Harness (dsh)</span>
+<span class="tag">Brave Search</span><span class="tag">Docker Sandbox</span><span class="tag">GitHub</span>
+<span class="tag">Discord · LINE</span><span class="tag">Any file import</span>
+</div>
+<div class="box"><ul>
+  <li><b>Google</b> — two accounts (default + udontech when linked): Gmail/Drive/Calendar/Docs/Sheets/Contacts</li>
+  <li><b>NotebookLM</b> — import files/PDF/links into notebooks via <code>bin/nlm.sh</code>, read/summarise/take notes</li>
+  <li><b>Antigravity (agy CLI)</b> — the FRONTEND seat for web pages/UI</li>
+  <li><b>Gemini</b> — research/vision (gemini-helium, gemini-4-hydrogen) · <b>DeepSeek Harness (dsh / dsh-pro)</b> — invoked when the user calls it</li>
+  <li><b>File import</b> — PDF, images, zip, fonts, text: send in chat or drop into Syncthing <code>Document/Inbox</code> → classified and stored</li>
+  <li><b>Safety rules</b> — external actions/file deletes/sending email need approval · email is draft-only · phone folders untouched unless told</li>
+</ul></div>
 <p style="margin-top:10px"><a href="agentka_vs_bots.html">Agent Ka vs Chat Bot (Claude · ChatGPT · Grok · Muse) →</a></p>
 </div>
 

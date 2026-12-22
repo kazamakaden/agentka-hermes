@@ -30,3 +30,12 @@ A: Hermes Agent คือ agent framework ที่รันบนเซิร�
 
 Q: ใช้Hermes Agent แบบประหยัดได้ไหม
 A: ได้ เริ่มจาก VPS เล็ก 1 vCPU 2GB + เก็บ state ใน SQLite + ใช้โมเดลฟรี + cron แทน always-on worker
+
+## ที่นั่งเพิ่ม
+- FRONTEND — หน้าเว็บ/UI — Antigravity (agy CLI) · gemini-4-hydrogen (สำรอง deepseek-v4-pro)
+
+## เครื่องมือ/สิทธิ์
+- Google (Gmail · Drive · Calendar · Docs · Sheets · Contacts) 2 บัญชี
+- NotebookLM (bin/nlm.sh) import ไฟล์/PDF/ลิงก์เข้า notebook
+- Antigravity (agy CLI), Gemini (gemini-helium, gemini-4-hydrogen), DeepSeek Harness (dsh / dsh-pro) เมื่อเรียก
+- รับไฟล์นำเข้าทุกแบบ (PDF, รูป, zip, ฟอนต์, ข้อความ)
