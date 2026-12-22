@@ -62,6 +62,7 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding-top:14px;font-si
 <tr><td><b>ภาษาไทย</b></td><td>ดีมาก — เขียน/ตรวจไทยมี gate เฉพาะ</td><td>ดี</td></tr>
 <tr><td><b>ตรวจก่อนส่ง</b></td><td>มี — gate ตรวจตัวเลข/อักษร/lang + eval 18 checks</td><td>ไม่มี gate ของเรา</td></tr>
 <tr><td><b>เหมาะกับ</b></td><td>งานประจำอัตโนมัติ, เงินเข้า-ออก, ไฟล์/เอกสาร, คุมเครื่องจริง</td><td>งานทั่วไป/สร้างภาพ/เสียง/วิเคราะห์</td></tr>
+<tr><td><b>ข้อจำกัด</b></td><td>ต้องตั้งค่าและดูแลเอง, VPS เล็ก, งานคิดลึก/โค้ดทั้งโปรเจกต์ยาวและงานวิดีโอยังสู้ frontier model ไม่ได้</td><td>ใช้ได้ทันทีและเก่งงานคิดลึก/หลายไฟล์/มัลติมีเดีย แต่จ่ายแพงกว่า ข้อมูลอยู่คลาวด์ และไม่มี cron/shell อัตโนมัติบนเครื่องเรา</td></tr>
 </tbody></table>
 
 <h2 id="h2a"></h2>
@@ -76,6 +77,7 @@ const T = {
     note: "กดปุ่มเลือกบอทที่อยากเทียบกับ Agent Ka (ข้อมูลของบอทอื่นเป็นภาพกว้าง ณ ธ.ค. 2026 — ตรวจสอบกับเว็บผู้ให้บริการอีกครั้ง)",
     ths: ["หัวข้อ", "Agent Ka — Hermes (ของเรา)", "คู่เทียบ"],
     all: "เทียบทั้งหมด",
+    tradeLabel: "ข้อจำกัด", tradeKA: "ต้องตั้งค่าและดูแลเอง, VPS เล็ก, งานคิดลึก/โค้ดทั้งโปรเจกต์ยาวและงานวิดีโอยังสู้ frontier model ไม่ได้", tradeBot: "ใช้ได้ทันทีและเก่งงานคิดลึก/หลายไฟล์/มัลติมีเดีย แต่จ่ายแพงกว่า ข้อมูลอยู่คลาวด์ และไม่มี cron/shell อัตโนมัติบนเครื่องเรา",
     labels: {form:"คืออะไร", cost:"ค่าใช้จ่าย", auto:"ทำงานอัตโนมัติ", tools:"เครื่องมือ", mem:"ความจำข้ามวัน", multi:"หลายโมเดลช่วยกัน", priv:"ข้อมูล/ความเป็นส่วนตัว", thai:"ภาษาไทย", verify:"ตรวจก่อนส่ง", best:"เหมาะกับ"},
     h2a: "จุดที่ Agent Ka — Hermes ต่างจาก Chat Bot ทั่วไป",
     points: ["<b>อยู่บนเครื่องเราเอง</b> — VPS 1 vCPU / RAM 1.9 GB / ดิสก์ 13 GB · ข้อมูลไม่ต้องออกคลาวด์",
@@ -92,6 +94,7 @@ const T = {
     note: "Tap a button to compare Agent Ka with a bot (other bots' info is a general picture as of Dec 2026 — check the vendor site)",
     ths: ["Aspect", "Agent Ka — Hermes (ours)", "Compared bot"],
     all: "Compare all",
+    tradeLabel: "Trade-offs", tradeKA: "Needs setup and self-maintenance, small VPS; deep reasoning, whole-project long code and video work still lose to frontier models", tradeBot: "Ready instantly and strong at deep reasoning / multi-file / multimedia, but costs more, data lives in the cloud, and no automated cron/shell on your machine",
     labels: {form:"What it is", cost:"Cost", auto:"Automation", tools:"Tools", mem:"Cross-day memory", multi:"Multi-model teamwork", priv:"Data & privacy", thai:"Thai language", verify:"Pre-send checks", best:"Best for"},
     h2a: "Where Agent Ka — Hermes differs from a typical chat bot",
     points: ["<b>Runs on our own machine</b> — VPS 1 vCPU / 1.9 GB RAM / 13 GB disk · data stays off the cloud",
@@ -152,10 +155,12 @@ function render(){
   const opp = document.getElementById('opp'), tb = document.getElementById('tb');
   if (WHO === 'all'){
     opp.textContent = "Claude · ChatGPT · Grok · Muse";
-    tb.innerHTML = KEYS.map(k => `<tr><td><b>${t.labels[k]}</b></td><td>${ka[k]}</td><td>${Object.values(OPP).map(o=>o.name.split(' ')[0]+': '+o[LANG][k]).join('<br>')}</td></tr>`).join('');
+    tb.innerHTML = KEYS.map(k => `<tr><td><b>${t.labels[k]}</b></td><td>${ka[k]}</td><td>${Object.values(OPP).map(o=>o.name.split(' ')[0]+': '+o[LANG][k]).join('<br>')}</td></tr>`).join('')
+      + `<tr><td><b>${t.tradeLabel}</b></td><td>${t.tradeKA}</td><td>${Object.values(OPP).map(o=>o.name.split(' ')[0]+': '+t.tradeBot).join('<br>')}</td></tr>`;
   } else {
     const o = OPP[WHO]; opp.textContent = o.name;
-    tb.innerHTML = KEYS.map(k => `<tr><td><b>${t.labels[k]}</b></td><td>${ka[k]}</td><td>${o[LANG][k]}</td></tr>`).join('');
+    tb.innerHTML = KEYS.map(k => `<tr><td><b>${t.labels[k]}</b></td><td>${ka[k]}</td><td>${o[LANG][k]}</td></tr>`).join('')
+      + `<tr><td><b>${t.tradeLabel}</b></td><td>${t.tradeKA}</td><td>${t.tradeBot}</td></tr>`;
   }
   document.getElementById('bth').classList.toggle('on', LANG==='th');
   document.getElementById('ben').classList.toggle('on', LANG==='en');
