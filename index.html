@@ -51,6 +51,12 @@ code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
 .jump a{border-bottom:none;color:var(--blue2);}
 .jump a:hover{color:#fff;text-decoration:underline;}
 .jump span{color:#3d5a86;}
+details.fold{background:#0b1424;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:14px 0;}
+details.fold>summary{cursor:pointer;color:var(--blue2);font-size:18px;font-weight:700;list-style:none;}
+details.fold>summary::before{content:"▸ ";color:var(--blue);}
+details.fold[open]>summary::before{content:"▾ ";}
+details.fold[open]>summary{margin-bottom:8px;}
+details.fold table{margin-top:6px;}
 </style>
 </head>
 <body>
@@ -73,7 +79,7 @@ code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
 </ul>
 </div>
 
-<h2 id="seats">ทีม 12 ที่นั่ง และโมเดลที่ใช้</h2>
+<details class="fold" id="seats"><summary>ทีม 12 ที่นั่ง และโมเดลที่ใช้</summary>
 <table>
 <tr><th style="width:20%">ที่นั่ง</th><th style="width:40%">หน้าที่</th><th>โมเดล / เครื่องมือ</th></tr>
 <tr><td>PLANNER</td><td>วางแผน สั่งงาน ตรวจ gate</td><td>deepseek-flash</td></tr>
@@ -89,6 +95,7 @@ code{background:#0d1c33;color:var(--blue2);padding:1px 6px;border-radius:4px;}
 <tr><td>WRITER</td><td>พาดหัว/ข้อความขาย</td><td>Groq → Gemini</td></tr>
 <tr><td>FRONTEND</td><td>หน้าเว็บ / UI (HTML, CSS, React, Tailwind)</td><td>Antigravity (agy CLI) · gemini-4-hydrogen (สำรอง deepseek-v4-pro)</td></tr>
 </table>
+</details>
 <p class="muted">โมเดลที่ใช้: deepseek-flash · samba gpt-oss-120b · groq gpt-oss-120b · gemini-helium · cloudflare · cerebras<br>กติกาเงิน: samba ใช้เฉพาะงานโค้ด (cap 200 req/วัน ≈ $0.10/วัน)<br>รวม 12 ที่นั่ง (11 ที่นั่งหลัก + FRONTEND) + Red-Teamer ของ Bot-to-Bot v2 (คนละตระกูลโมเดล: gemini-helium / deepseek-chat) · ทุกตัวมี circuit breaker (cb.db) และ cost ledger (cost.db)</p>
 
 <h2 id="compare">Chat กับบอท vs Agent-to-Agent</h2>
@@ -153,6 +160,36 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
 ตอบ   : A หรือ B</pre>
 
 
+
+<h2>ตัวอย่างผลลัพธ์จริง (redacted)</h2>
+<div class="box">
+<pre>💰 money_guard — เงินเข้า
+100.00 บาท ← 0203xxxx1535
+(MacroDroid webhook · 2026-12-22 19:16)</pre>
+<pre>📋 brief 07:30 (ย่อ)
+1) Drive: 2 ไฟล์แก้ล่าสุด (ETHRIX Vol.1 / Vol.2)
+2) Calendar: 8 รายการวันนี้
+3) Gmail: 5 ฉบับยังไม่อ่าน
+→ ตอบ: 1 draft · 2 snooze 3h · 3 done</pre>
+<pre>replay_room — old vs new
+| metric | old | new |
+| rounds | 1 | 2 |
+| turns  | 4 | 8 |
+| cost   | $0.0008 | $0.0011 |</pre>
+</div>
+<p class="muted">ตัวอย่างที่ลบข้อมูลอ่อนไหวแล้ว — เลขบัญชี/ข้อความจริงถูกตัด</p>
+
+<details class="fold"><summary>Quick start — minimal 3-seat version (ทำเองได้)</summary>
+<ol>
+  <li><b>VPS เล็ก</b> 1 vCPU / 2 GB / SSD 10 GB + Python 3 + SQLite (ไม่ต้องมี DB server)</li>
+  <li><b>3 ที่นั่งพอ</b>: PLANNER (deepseek-flash หรือโมเดลฟรี) · WORKER (groq gpt-oss-120b) · RESEARCHER (gemini → groq failover)</li>
+  <li><b>สมอง</b>: เก็บ state ใน SQLite (tasks, memory) + cron/flock แทน worker ที่เปิดค้าง</li>
+  <li><b>กันพลาด</b>: gate ตรวจตัวเลข/อักษร + <a href="cb-breaker/">cb-breaker</a> (circuit breaker ไฟล์เดียว MIT)</li>
+  <li><b>แจ้งเตือน</b>: Discord/LINE webhook + quiet hours (P0/P1/P2)</li>
+</ol>
+<p class="muted">ไฟล์ตั้งต้น: <a href="cb-breaker/">cb-breaker</a> · รุ่นเต็มคือหน้านี้</p>
+</details>
+
 <h2>Agent Ka ทำอะไรได้</h2>
 <div class="box">
 <span class="tag">เงินเข้า-ออก realtime</span><span class="tag">สลิป OCR</span><span class="tag">แจ้งเตือน SSH login</span>
@@ -188,7 +225,7 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
   <li><b>Webhook</b> — รับแจ้งเตือน (เงินเข้า/ออก, SSH login, อุปกรณ์) → โพสต์อัตโนมัติใน Discord/LINE</li>
 </ul></div>
 
-<h2 id="skills">ทักษะ (Skills)</h2>
+<details class="fold" id="skills"><summary>ทักษะ (Skills)</summary>
 <div class="box">
 <p><b>91 skills · 14 หมวด</b> — รวม <b>superpowers</b> plugin (ติดตั้งจาก GitHub) + สกิลเฉพาะของ Agent Ka</p>
 <span class="tag">creative</span><span class="tag">research</span><span class="tag">productivity</span><span class="tag">software-development</span>
@@ -199,6 +236,7 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
 </div>
 
 
+</details>
 <h2>งานอัตโนมัติเพิ่มเติม (ธ.ค. 2026)</h2>
 <div class="box"><ul>
   <li><b>study_coach</b> — การ์ดทบทวนหลายหัวข้อ spaced repetition 1→3→7→14→30 วัน ส่ง 2 ข้อ/วัน</li>
@@ -219,7 +257,7 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
 </ul></div>
 
 
-<h2>สิทธิ์และเครื่องมือที่เรียกใช้ได้</h2>
+<details class="fold"><summary>สิทธิ์และเครื่องมือที่เรียกใช้ได้</summary>
 <div class="box">
 <span class="tag">Google: Gmail · Drive · Calendar · Docs · Sheets · Contacts</span><span class="tag">NotebookLM</span>
 <span class="tag">Antigravity (agy)</span><span class="tag">Gemini</span><span class="tag">DeepSeek Harness (dsh)</span>
@@ -235,6 +273,7 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
   <li><b>กติกาความปลอดภัย</b> — งานภายนอก/ลบไฟล์/ส่งอีเมล ต้องขออนุมัติก่อน · อีเมลทำเป็น draft เท่านั้น · ไม่แตะโฟลเดอร์มือถือโดยไม่สั่ง</li>
 </ul></div>
 
+</details>
 <h2 id="limits">จุดที่ยังไม่สมบูรณ์</h2>
 <div class="box"><ul>
   <li><b>VPS เล็ก</b> (1 vCPU / RAM 1.9 GB / ดิสก์ 13 GB) — รันโมเดลใหญ่ในเครื่องไม่ได้ และทำงานหนักพร้อมกันหลายงานไม่ไหว</li>
@@ -255,7 +294,7 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
 </ul>
 </div>
 
-<h2 id="seats-en">12 Seats and the Models They Use</h2>
+<details class="fold"><summary id="seats-en">12 Seats and the Models They Use</summary>
 <table>
 <tr><th style="width:20%">Seat</th><th style="width:40%">Role</th><th>Model / Tool</th></tr>
 <tr><td>PLANNER</td><td>Plan, dispatch, gate checks</td><td>deepseek-flash</td></tr>
@@ -271,6 +310,7 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
 <tr><td>WRITER</td><td>Headlines / sales copy</td><td>Groq → Gemini</td></tr>
 <tr><td>FRONTEND</td><td>Web pages / UI (HTML, CSS, React, Tailwind)</td><td>Antigravity (agy CLI) · gemini-4-hydrogen (fallback deepseek-v4-pro)</td></tr>
 </table>
+</details>
 <p class="muted">Models used: deepseek-flash · samba gpt-oss-120b · groq gpt-oss-120b · gemini-helium · cloudflare · cerebras<br>Money rule: samba is code-only (cap 200 req/day ≈ $0.10/day)<br>12 seats total (11 core + FRONTEND) + the Bot-to-Bot v2 Red-Teamer (different model family: gemini-helium / deepseek-chat) · every engine has a circuit breaker (cb.db) and a cost ledger (cost.db)</p>
 
 <h2 id="compare-en">Chat with a Bot vs Agent-to-Agent</h2>
@@ -335,6 +375,36 @@ State : deadlock → owner decides
 Reply : A or B</pre>
 
 
+
+<h2>Real output samples (redacted)</h2>
+<div class="box">
+<pre>💰 money_guard — money in
+100.00 THB ← 0203xxxx1535
+(MacroDroid webhook · 2026-12-22 19:16)</pre>
+<pre>📋 brief 07:30 (short)
+1) Drive: 2 recent files (ETHRIX Vol.1 / Vol.2)
+2) Calendar: 8 events today
+3) Gmail: 5 unread
+→ reply: 1 draft · 2 snooze 3h · 3 done</pre>
+<pre>replay_room — old vs new
+| metric | old | new |
+| rounds | 1 | 2 |
+| turns  | 4 | 8 |
+| cost   | $0.0008 | $0.0011 |</pre>
+</div>
+<p class="muted">Samples are scrubbed — account numbers and real messages are trimmed</p>
+
+<details class="fold"><summary>Quick start — minimal 3-seat version (build it yourself)</summary>
+<ol>
+  <li><b>Small VPS</b> 1 vCPU / 2 GB / 10 GB SSD + Python 3 + SQLite (no DB server needed)</li>
+  <li><b>3 seats are enough</b>: PLANNER (deepseek-flash or a free model) · WORKER (groq gpt-oss-120b) · RESEARCHER (gemini → groq failover)</li>
+  <li><b>Brain</b>: keep state in SQLite (tasks, memory) + cron/flock instead of an always-on worker</li>
+  <li><b>Guards</b>: number/language gate + <a href="cb-breaker/">cb-breaker</a> (single-file MIT circuit breaker)</li>
+  <li><b>Alerts</b>: Discord/LINE webhook + quiet hours (P0/P1/P2)</li>
+</ol>
+<p class="muted">Starter file: <a href="cb-breaker/">cb-breaker</a> · the full build is this page</p>
+</details>
+
 <h2>What Agent Ka Can Do</h2>
 <div class="box">
 <span class="tag">real-time money in/out</span><span class="tag">slip OCR</span><span class="tag">SSH login alerts</span>
@@ -370,7 +440,7 @@ Reply : A or B</pre>
   <li><b>Webhook</b> — inbound alerts (money in/out, SSH login, device) → posted automatically to Discord/LINE</li>
 </ul></div>
 
-<h2 id="skills-en">Skills</h2>
+<details class="fold"><summary id="skills-en">Skills</summary>
 <div class="box">
 <p><b>91 skills · 14 categories</b> — including the <b>superpowers</b> plugin (installed from GitHub) plus Agent Ka's own skills</p>
 <span class="tag">creative</span><span class="tag">research</span><span class="tag">productivity</span><span class="tag">software-development</span>
@@ -381,6 +451,7 @@ Reply : A or B</pre>
 </div>
 
 
+</details>
 <h2>Extra automations (Dec 2026)</h2>
 <div class="box"><ul>
   <li><b>study_coach</b> — multi-topic spaced-repetition cards 1→3→7→14→30 days, 2 questions a day</li>
@@ -401,7 +472,7 @@ Reply : A or B</pre>
 </ul></div>
 
 
-<h2>Permissions and Tools It Can Call</h2>
+<details class="fold"><summary>Permissions and Tools It Can Call</summary>
 <div class="box">
 <span class="tag">Google: Gmail · Drive · Calendar · Docs · Sheets · Contacts</span><span class="tag">NotebookLM</span>
 <span class="tag">Antigravity (agy)</span><span class="tag">Gemini</span><span class="tag">DeepSeek Harness (dsh)</span>
@@ -417,6 +488,7 @@ Reply : A or B</pre>
   <li><b>Safety rules</b> — external actions/file deletes/sending email need approval · email is draft-only · phone folders untouched unless told</li>
 </ul></div>
 
+</details>
 <h2 id="limits-en">Not Flawless Yet</h2>
 <div class="box"><ul>
   <li><b>Small VPS</b> (1 vCPU / 1.9 GB RAM / 13 GB disk) — cannot run large local models or several heavy tasks in parallel</li>
