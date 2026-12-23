@@ -291,19 +291,28 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
 </details>
 <h2 id="cost">ต้นทุนจริงต่อเดือน (ตรวจสอบได้)</h2>
 <table>
-<thead><tr><th>เดือน</th><th>Token เข้า</th><th>Token ออก</th><th>Calls</th><th>API (USD)</th><th>VPS (USD)</th><th>รวม USD</th><th>รวมบาท</th></tr></thead>
+<thead><tr><th>รายการ</th><th>USD/เดือน</th><th>บาท/เดือน</th><th>หมายเหตุ</th></tr></thead>
 <tbody>
-<tr><td>พ.ย. 2026 (12–30 พ.ย.)</td><td>15.36M</td><td>6.28M</td><td>8,912</td><td>10.89</td><td>3.00</td><td>13.89</td><td>473</td></tr>
-<tr><td>ธ.ค. 2026 (1–23 ธ.ค.)</td><td>7.16M</td><td>2.20M</td><td>3,307</td><td>5.31</td><td>3.00</td><td>8.31</td><td>283</td></tr>
+<tr><td>VPS (1 vCPU · RAM 1.9 GB · ดิสก์ 38 GB)</td><td>3.00</td><td>102</td><td>เซิร์ฟเวอร์หลัก</td></tr>
+<tr><td>SambaNova API</td><td>5.00</td><td>170</td><td>คีย์ที่ใช้อยู่</td></tr>
+<tr><td>Google AI Pro (ราคานักศึกษา)</td><td>6.00</td><td>204</td><td>ราคานักศึกษา 4 ปี · ครบแล้วเป็นราคาปกติ</td></tr>
+<tr><td>DeepSeek API (งบ)</td><td>4.00</td><td>136</td><td>งบที่ตั้งไว้</td></tr>
+<tr><td><b>รวมตามงบ</b></td><td><b>18.00</b></td><td><b>613</b></td><td>—</td></tr>
+</tbody></table>
+<table>
+<thead><tr><th>เดือน</th><th>Token เข้า</th><th>Token ออก</th><th>Calls</th><th>DeepSeek จริง (USD)</th><th>ค่าบริการคงที่ (USD)</th><th>รวม USD</th><th>รวมบาท</th></tr></thead>
+<tbody>
+<tr><td>พ.ย. 2026 (12–30 พ.ย.)</td><td>15.36M</td><td>6.28M</td><td>8,912</td><td>10.89</td><td>14.00</td><td>24.89</td><td>848</td></tr>
+<tr><td>ธ.ค. 2026 (1–23 ธ.ค.)</td><td>7.22M</td><td>2.22M</td><td>3,348</td><td>5.35</td><td>14.00</td><td>19.35</td><td>659</td></tr>
 </tbody></table>
 <div class="box"><ul>
-  <li>อัตราแลกเปลี่ยนที่ใช้: 1 USD = 34.07 บาท (23 ธ.ค. 2026) · ตัวเลขจากบันทึกการใช้งานจริงของระบบ</li>
-  <li>VPS: 1 vCPU · RAM 1.9 GB · ดิสก์ 38 GB — 3.00 USD/เดือน · หน้าเว็บนี้อยู่บน GitHub Pages (ฟรี)</li>
-  <li>โมเดลที่จ่ายเงิน: deepseek-flash (Hermes หลัก) — ที่เหลือใช้โควตาฟรี: groq · gemini · cloudflare · cerebras</li>
-  <li>ธ.ค. คาดสิ้นเดือน 10.16 USD (346 บาท) · เป้า 3 USD/เดือนยังไม่ผ่าน (API อย่างเดียว 5.31 USD)</li>
+  <li>อัตราแลกเปลี่ยนที่ใช้: 1 USD = 34.07 บาท (23 ธ.ค. 2026) · ตัวเลขการใช้ API มาจากบันทึกการใช้งานจริงของระบบ</li>
+  <li>ค่าบริการคงที่ 14.00 USD = VPS 3.00 + SambaNova 5.00 + Google AI Pro (student) 6.00</li>
+  <li>DeepSeek: ใช้จริง ธ.ค. 5.35 USD (เกินงบ 4.00) · พ.ย. 10.89 USD → คาดสิ้นเดือน ธ.ค. รวม 21.22 USD (723 บาท)</li>
+  <li>หน้าเว็บนี้อยู่บน GitHub Pages (ฟรี) · engine ฟรีในทีม: groq · gemini · cloudflare · cerebras</li>
   <li>งาน background: cron บน host 33 รายการ (เกือบทั้งหมดไม่มี LLM) + cron ของ Hermes 7 งาน ≈ 0.69 USD/เดือน</li>
-  <li>background review อัตโนมัติกิน 0.78 USD ใน 7 วัน (27.8% ของยอด) — ปิดได้ ประหยัดราว 3.35 USD/เดือน</li>
-  <li>สคริปต์สรุปต้นทุนรายเดือนรายงาน token · USD · บาท · VPS · คาดสิ้นเดือน และโพสต์เข้า Discord วันที่ 1 กับ 15</li>
+  <li>background review อัตโนมัติกิน 0.78 USD ใน 7 วัน (27.8% ของยอด API) — ปิดได้ ประหยัดราว 3.35 USD/เดือน</li>
+  <li>สคริปต์สรุปต้นทุนรายเดือนอ่านค่าบริการจากไฟล์รายการค่าบริการ และโพสต์เข้า Discord วันที่ 1 กับ 15</li>
 </ul></div>
 <h2 id="limits">จุดที่ยังไม่สมบูรณ์</h2>
 <div class="box"><ul>
@@ -520,19 +529,28 @@ Reply : A or B</pre>
 </details>
 <h2 id="cost-en">Real Running Cost per Month (auditable)</h2>
 <table>
-<thead><tr><th>Month</th><th>Tokens in</th><th>Tokens out</th><th>Calls</th><th>API (USD)</th><th>VPS (USD)</th><th>Total USD</th><th>Total THB</th></tr></thead>
+<thead><tr><th>Item</th><th>USD/month</th><th>THB/month</th><th>Note</th></tr></thead>
 <tbody>
-<tr><td>Nov 2026 (12–30 Nov)</td><td>15.36M</td><td>6.28M</td><td>8,912</td><td>10.89</td><td>3.00</td><td>13.89</td><td>473</td></tr>
-<tr><td>Dec 2026 (1–23 Dec)</td><td>7.16M</td><td>2.20M</td><td>3,307</td><td>5.31</td><td>3.00</td><td>8.31</td><td>283</td></tr>
+<tr><td>VPS (1 vCPU · 1.9 GB RAM · 38 GB disk)</td><td>3.00</td><td>102</td><td>main server</td></tr>
+<tr><td>SambaNova API</td><td>5.00</td><td>170</td><td>key in use</td></tr>
+<tr><td>Google AI Pro (student price)</td><td>6.00</td><td>204</td><td>student rate for 4 years, normal price after</td></tr>
+<tr><td>DeepSeek API (budget)</td><td>4.00</td><td>136</td><td>budgeted amount</td></tr>
+<tr><td><b>Total at budget</b></td><td><b>18.00</b></td><td><b>613</b></td><td>—</td></tr>
+</tbody></table>
+<table>
+<thead><tr><th>Month</th><th>Tokens in</th><th>Tokens out</th><th>Calls</th><th>DeepSeek actual (USD)</th><th>Fixed services (USD)</th><th>Total USD</th><th>Total THB</th></tr></thead>
+<tbody>
+<tr><td>Nov 2026 (12–30 Nov)</td><td>15.36M</td><td>6.28M</td><td>8,912</td><td>10.89</td><td>14.00</td><td>24.89</td><td>848</td></tr>
+<tr><td>Dec 2026 (1–23 Dec)</td><td>7.22M</td><td>2.22M</td><td>3,348</td><td>5.35</td><td>14.00</td><td>19.35</td><td>659</td></tr>
 </tbody></table>
 <div class="box"><ul>
-  <li>FX used: 1 USD = 34.07 THB (23 Dec 2026) · numbers come from the system's own usage logs</li>
-  <li>VPS: 1 vCPU · 1.9 GB RAM · 38 GB disk — 3.00 USD/month · this page is hosted on GitHub Pages (free)</li>
-  <li>Paid model: deepseek-flash (the Hermes main model) — the rest runs on free tiers: groq · gemini · cloudflare · cerebras</li>
-  <li>Dec projection: 10.16 USD (346 THB) · the 3 USD/month target is not met (API alone is 5.31 USD)</li>
+  <li>FX used: 1 USD = 34.07 THB (23 Dec 2026) · API figures come from the system's own usage logs</li>
+  <li>Fixed services 14.00 USD = VPS 3.00 + SambaNova 5.00 + Google AI Pro (student) 6.00</li>
+  <li>DeepSeek: Dec actual 5.35 USD (over the 4.00 budget) · Nov 10.89 USD → Dec month-end projection 21.22 USD (723 THB)</li>
+  <li>This page is hosted on GitHub Pages (free) · free engines in the team: groq · gemini · cloudflare · cerebras</li>
   <li>Background jobs: 33 host cron entries (almost all LLM-free) + 7 Hermes cron jobs ≈ 0.69 USD/month</li>
-  <li>Automatic background review spent 0.78 USD in 7 days (27.8% of the total) — disabling it saves roughly 3.35 USD/month</li>
-  <li>A monthly cost script reports tokens · USD · THB · VPS · month-end projection and posts to Discord on the 1st and 15th</li>
+  <li>Automatic background review spent 0.78 USD in 7 days (27.8% of API spend) — disabling it saves roughly 3.35 USD/month</li>
+  <li>The monthly cost script reads the service list from a subscriptions file and posts to Discord on the 1st and 15th</li>
 </ul></div>
 <h2 id="limits-en">Not Flawless Yet</h2>
 <div class="box"><ul>
