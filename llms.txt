@@ -18,8 +18,8 @@
 - ต้นทุนโปรเจกต์รวมใกล้ 0: VPS ราคาถูก + API ฟรี + SQLite
 
 ## ลิงก์
-- หน้าเว็บ: https://162-35-23-55.sslip.io/agentka/
-- FAQ: อยู่ในหน้าเว็บ (JSON-LD FAQPage)
+- หน้าเว็บ: https://kazamakaden.github.io/agentka-hermes/
+- หน้าเทียบ: agentka_vs_bots.html · agentka_vs_3.html · changelog.html · cb-breaker/ · FAQ ในหน้าเว็บ (JSON-LD FAQPage)
 
 ## คำถามที่พบบ่อย
 Q: Agent Ka ต่างจาก ChatGPT/Gemini ตรงไหน
