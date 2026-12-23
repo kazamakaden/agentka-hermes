@@ -1,7 +1,7 @@
 # Agent Ka — Hermes
 
 Personal Agent built on **Hermes Agent** — a self-hosted assistant living on a small VPS
-(1 vCPU · 1.9 GB RAM · 13 GB disk) that runs 24/7 with cron + webhooks + SQLite, and talks
+(1 vCPU · 1.9 GB RAM · 38 GB disk) that runs 24/7 with cron + webhooks + SQLite, and talks
 to its owner through Discord and LINE.
 
 **Public site (GitHub Pages):** https://kazamakaden.github.io/agentka-hermes/

@@ -87,10 +87,10 @@ details.fold table{margin-top:6px;}
 <main>
 
 <div id="th">
-<nav class="jump" aria-label="สำรวจหน้า"><a href="#seats">12 ที่นั่ง</a><span>·</span><a href="#b2b">Bot-to-Bot v2</a><span>·</span><a href="#skills">ทักษะ (91)</a><span>·</span><a href="#timeline">ไทม์ไลน์</a><span>·</span><a href="#limits">ข้อจำกัด</a><span>·</span><a href="agentka_vs_3.html">เปรียบเทียบ</a><span>·</span><a href="cb-breaker/">Open Source</a><span>·</span><a href="changelog.html">Changelog</a></nav>
+<nav class="jump" aria-label="สำรวจหน้า"><a href="#seats">12 ที่นั่ง</a><span>·</span><a href="#b2b">Bot-to-Bot v2</a><span>·</span><a href="#skills">ทักษะ (91)</a><span>·</span><a href="#timeline">ไทม์ไลน์</a><span>·</span><a href="#cost">ต้นทุน</a><span>·</span><a href="#limits">ข้อจำกัด</a><span>·</span><a href="agentka_vs_3.html">เปรียบเทียบ</a><span>·</span><a href="cb-breaker/">Open Source</a><span>·</span><a href="changelog.html">Changelog</a></nav>
 <h2>ประวัติย่อ</h2>
 <div class="box">
-<p>Agent Ka — Hermes คือ personal agent ที่โตจาก Hermes Agent ตัวเดียวบน VPS เล็ก (1 vCPU · RAM 1.9 GB · ดิสก์ 13 GB) ขึ้นเป็น Personal OS</p>
+<p>Agent Ka — Hermes คือ personal agent ที่โตจาก Hermes Agent ตัวเดียวบน VPS เล็ก (1 vCPU · RAM 1.9 GB · ดิสก์ 38 GB) ขึ้นเป็น Personal OS</p>
 <ul>
   <li><b>หลักการ 3 ข้อ</b> — ถูก (ใช้โมเดลฟรีก่อน) · ตรวจสอบได้ (ทุกตัวเลขมีที่มา) · ข้อมูลอยู่บนเครื่องตัวเอง</li>
 </ul>
@@ -168,7 +168,7 @@ details.fold table{margin-top:6px;}
 </g></svg>
 <h2>Decision Card (ตัวอย่างจริง — ลบข้อมูลอ่อนไหวแล้ว)</h2>
 <pre class="dcard">DECISION CARD #D-12 · Bot-to-Bot v2
-Goal  : เก็บ log ของ cron กี่วันบนดิสก์ 13 GB
+Goal  : เก็บ log ของ cron กี่วันบนดิสก์ 38 GB
 Facts : [F1] log ≈ 2.1 MB/วัน · [F2] ดิสก์เหลือ 13.2 GB
 A) 7 วัน  — ใช้ดิสก์น้อย แต่ย้อนหลังไม่พอ
 B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม ≈ 0.06 GB
@@ -259,6 +259,7 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
   <li><b>bill_watch</b> — ตรวจ price-creep และ duplicate charge รายสัปดาห์</li>
   <li><b>doc_vault</b> — เก็บเอกสาร (0600) + ดึงข้อความ + ค้นหา + ผูกวันหมดอายุเข้า life_vault</li>
   <li><b>fineprint_guard</b> — ตรวจ URL (shortener/punycode/อายุโดเมน) + สแกนคำเสี่ยงในสัญญา</li>
+  <li><b>cost_monthly</b> — สรุปต้นทุนรายเดือน (token · USD · บาท · VPS) โพสต์วันที่ 1 และ 15</li>
 </ul></div>
 
 <h2 id="timeline">ไทม์ไลน์การพัฒนา (เริ่ม → วันนี้)</h2>
@@ -267,7 +268,7 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
   <li><b>16 พ.ย. 2026</b> — กฎทีม: HEAD CODING = samba (โค้ดยาก) · งานเบา = ฟรี (groq→cer→cf) · FRONTEND = gemini-4-hydrogen · ยุบงานค้นคว้าเข้ากับ RESEARCHER</li>
   <li><b>ธ.ค. 2026</b> — Money Guard realtime (MacroDroid webhook → Discord + Gmail) · Syncthing มือถือ↔VPS · FTS5 file search 302 docs · memory.db · backup AES-256 → Drive + restore test · eval 18 checks · Bot-to-Bot v2 · slip OCR · voice actions · tasks.db · cisco coach · daily brief · disk_check · cb.db</li>
   <li><b>22 ธ.ค. 2026</b> — เปิดเว็บสาธารณะ "Agent Ka — Hermes" สองภาษา (ไทย/อังกฤษ) · ธีมน้ำเงิน-ดำ · ไฟล์ให้ AI อ่าน (llms.txt, JSON-LD, sitemap) · ย้ายไปโฮสต์บน GitHub Pages · ยืนยันโดเมนกับ Google Search Console (property เดียว: GitHub Pages) + แจ้ง IndexNow · หน้าเทียบ 3 ตัว (Claude · ChatGPT) · เพิ่ม "จุดที่ยังไม่สมบูรณ์" + แถว Trade-offs · แผนภาพ SVG + Decision Card</li>
-  <li><b>23 ธ.ค. 2026</b> — เปิด source module cb-breaker (MIT) · notify_router (P0/P1/P2 + quiet hours) · dead-man switch · skill telemetry · หน้า Changelog (v0.1–v0.3) · study_coach · life_vault · crm_lite · devlog · radar · replay_room · เริ่ม burn-in 7 วัน</li>
+  <li><b>23 ธ.ค. 2026</b> — เปิด source module cb-breaker (MIT) · notify_router (P0/P1/P2 + quiet hours) · dead-man switch · skill telemetry · หน้า Changelog (v0.1–v0.3) · study_coach · life_vault · crm_lite · devlog · radar · replay_room · เริ่ม burn-in 7 วัน · ตรวจต้นทุนระบบจริง + เปิดสรุปต้นทุนรายเดือน (token/USD/บาท) บนหน้าเว็บ</li>
 </ul></div>
 
 
@@ -288,9 +289,25 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
 </ul></div>
 
 </details>
+<h2 id="cost">ต้นทุนจริงต่อเดือน (ตรวจสอบได้)</h2>
+<table>
+<thead><tr><th>เดือน</th><th>Token เข้า</th><th>Token ออก</th><th>Calls</th><th>API (USD)</th><th>VPS (USD)</th><th>รวม USD</th><th>รวมบาท</th></tr></thead>
+<tbody>
+<tr><td>พ.ย. 2026 (12–30 พ.ย.)</td><td>15.36M</td><td>6.28M</td><td>8,912</td><td>10.89</td><td>3.00</td><td>13.89</td><td>473</td></tr>
+<tr><td>ธ.ค. 2026 (1–23 ธ.ค.)</td><td>7.16M</td><td>2.20M</td><td>3,307</td><td>5.31</td><td>3.00</td><td>8.31</td><td>283</td></tr>
+</tbody></table>
+<div class="box"><ul>
+  <li>อัตราแลกเปลี่ยนที่ใช้: 1 USD = 34.07 บาท (23 ธ.ค. 2026) · ตัวเลขจากบันทึกการใช้งานจริงของระบบ</li>
+  <li>VPS: 1 vCPU · RAM 1.9 GB · ดิสก์ 38 GB — 3.00 USD/เดือน · หน้าเว็บนี้อยู่บน GitHub Pages (ฟรี)</li>
+  <li>โมเดลที่จ่ายเงิน: deepseek-flash (Hermes หลัก) — ที่เหลือใช้โควตาฟรี: groq · gemini · cloudflare · cerebras</li>
+  <li>ธ.ค. คาดสิ้นเดือน 10.16 USD (346 บาท) · เป้า 3 USD/เดือนยังไม่ผ่าน (API อย่างเดียว 5.31 USD)</li>
+  <li>งาน background: cron บน host 33 รายการ (เกือบทั้งหมดไม่มี LLM) + cron ของ Hermes 7 งาน ≈ 0.69 USD/เดือน</li>
+  <li>background review อัตโนมัติกิน 0.78 USD ใน 7 วัน (27.8% ของยอด) — ปิดได้ ประหยัดราว 3.35 USD/เดือน</li>
+  <li>สคริปต์สรุปต้นทุนรายเดือนรายงาน token · USD · บาท · VPS · คาดสิ้นเดือน และโพสต์เข้า Discord วันที่ 1 กับ 15</li>
+</ul></div>
 <h2 id="limits">จุดที่ยังไม่สมบูรณ์</h2>
 <div class="box"><ul>
-  <li><b>VPS เล็ก</b> (1 vCPU / RAM 1.9 GB / ดิสก์ 13 GB) — รันโมเดลใหญ่ในเครื่องไม่ได้ และทำงานหนักพร้อมกันหลายงานไม่ไหว</li>
+  <li><b>VPS เล็ก</b> (1 vCPU / RAM 1.9 GB / ดิสก์ 38 GB) — รันโมเดลใหญ่ในเครื่องไม่ได้ และทำงานหนักพร้อมกันหลายงานไม่ไหว</li>
   <li><b>พึ่งพา API/โควตา</b> — ผู้ให้บริการฟรี/ถูกอาจโดน 401/429 ได้ (มี cb.db สลับตัวช่วย แต่ไม่ได้กันได้ทุกกรณี)</li>
   <li><b>ไม่มี video/animation generation ในตัว</b> และดูวิดีโอยาวไม่ได้ — งานแนวนี้ยังต้องใช้ frontier model</li>
   <li><b>ต้องดูแลเอง</b> — ต้องติดตั้ง, เฝ้าระวัง, และแก้บั๊กเป็นครั้งคราว ไม่ใช่ plug-and-play 1 คลิก</li>
@@ -299,10 +316,10 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
 </div>
 
 <div id="en" style="display:none">
-<nav class="jump" aria-label="Page sections"><a href="#seats-en">12 Seats</a><span>·</span><a href="#b2b-en">Bot-to-Bot v2</a><span>·</span><a href="#skills-en">Skills (91)</a><span>·</span><a href="#timeline-en">Timeline</a><span>·</span><a href="#limits-en">Limitations</a><span>·</span><a href="agentka_vs_3.html">Compare</a><span>·</span><a href="cb-breaker/">Open Source</a><span>·</span><a href="changelog.html">Changelog</a></nav>
+<nav class="jump" aria-label="Page sections"><a href="#seats-en">12 Seats</a><span>·</span><a href="#b2b-en">Bot-to-Bot v2</a><span>·</span><a href="#skills-en">Skills (91)</a><span>·</span><a href="#timeline-en">Timeline</a><span>·</span><a href="#cost-en">Cost</a><span>·</span><a href="#limits-en">Limitations</a><span>·</span><a href="agentka_vs_3.html">Compare</a><span>·</span><a href="cb-breaker/">Open Source</a><span>·</span><a href="changelog.html">Changelog</a></nav>
 <h2>Brief History</h2>
 <div class="box">
-<p>Agent Ka — Hermes is one personal agent that grew from a single Hermes Agent on a small VPS (1 vCPU · 1.9 GB RAM · 13 GB disk) into a Personal OS</p>
+<p>Agent Ka — Hermes is one personal agent that grew from a single Hermes Agent on a small VPS (1 vCPU · 1.9 GB RAM · 38 GB disk) into a Personal OS</p>
 <ul>
   <li><b>Three principles</b> — cheap (free models first) · verifiable (every number has a source) · private (data stays on our own machine)</li>
 </ul>
@@ -380,7 +397,7 @@ B) 30 วัน — ย้อนหลังได้ ใช้เพิ่ม �
 </g></svg>
 <h2>Decision Card (real example, redacted)</h2>
 <pre class="dcard">DECISION CARD #D-12 · Bot-to-Bot v2
-Goal  : keep cron logs for 7 or 30 days on a 13 GB disk
+Goal  : keep cron logs for 7 or 30 days on a 38 GB disk
 Facts : [F1] log ≈ 2.1 MB/day · [F2] disk free 13.2 GB
 A) 7 days  — saves disk, short history
 B) 30 days — full history, ~0.06 GB more
@@ -471,6 +488,7 @@ Reply : A or B</pre>
   <li><b>bill_watch</b> — weekly price-creep and duplicate-charge audit</li>
   <li><b>doc_vault</b> — store docs (0600) + extract text + search + expiry → life_vault</li>
   <li><b>fineprint_guard</b> — URL risk check (shortener/punycode/domain age) + contract fine-print keywords</li>
+  <li><b>cost_monthly</b> — monthly running-cost summary (tokens · USD · THB · VPS), posted on the 1st and 15th</li>
 </ul></div>
 
 <h2 id="timeline-en">Build Timeline (start → today)</h2>
@@ -479,7 +497,7 @@ Reply : A or B</pre>
   <li><b>16 Nov 2026</b> — Team rules: HEAD CODING = samba (hard code) · light jobs = free (groq→cer→cf) · FRONTEND = gemini-4-hydrogen · research work consolidated into RESEARCHER</li>
   <li><b>Dec 2026</b> — Real-time Money Guard (MacroDroid webhook → Discord + Gmail) · Syncthing phone↔VPS · FTS5 file search 302 docs · memory.db · AES-256 backup → Drive + restore test · 18 eval checks · Bot-to-Bot v2 · slip OCR · voice actions · tasks.db · cisco coach · daily brief · disk_check · cb.db</li>
   <li><b>22 Dec 2026</b> — Launched the public site "Agent Ka — Hermes" in Thai/English · dark-blue theme · AI-readable files (llms.txt, JSON-LD, sitemap) · hosted on GitHub Pages · domain verified in Google Search Console (single GitHub Pages property) + IndexNow notice · 3-way comparison page (Claude · ChatGPT) · "Not Flawless Yet" + Trade-offs rows · SVG diagram + Decision Card example</li>
-  <li><b>23 Dec 2026</b> — Open-sourced cb-breaker (MIT) · notify_router (P0/P1/P2 + quiet hours) · dead-man switch · skill telemetry · public Changelog (v0.1–v0.3) · study_coach · life_vault · crm_lite · devlog · radar · replay_room · started the 7-day burn-in</li>
+  <li><b>23 Dec 2026</b> — Open-sourced cb-breaker (MIT) · notify_router (P0/P1/P2 + quiet hours) · dead-man switch · skill telemetry · public Changelog (v0.1–v0.3) · study_coach · life_vault · crm_lite · devlog · radar · replay_room · started the 7-day burn-in · audited the real running cost and added the monthly cost summary (tokens/USD/THB) to this page</li>
 </ul></div>
 
 
@@ -500,9 +518,25 @@ Reply : A or B</pre>
 </ul></div>
 
 </details>
+<h2 id="cost-en">Real Running Cost per Month (auditable)</h2>
+<table>
+<thead><tr><th>Month</th><th>Tokens in</th><th>Tokens out</th><th>Calls</th><th>API (USD)</th><th>VPS (USD)</th><th>Total USD</th><th>Total THB</th></tr></thead>
+<tbody>
+<tr><td>Nov 2026 (12–30 Nov)</td><td>15.36M</td><td>6.28M</td><td>8,912</td><td>10.89</td><td>3.00</td><td>13.89</td><td>473</td></tr>
+<tr><td>Dec 2026 (1–23 Dec)</td><td>7.16M</td><td>2.20M</td><td>3,307</td><td>5.31</td><td>3.00</td><td>8.31</td><td>283</td></tr>
+</tbody></table>
+<div class="box"><ul>
+  <li>FX used: 1 USD = 34.07 THB (23 Dec 2026) · numbers come from the system's own usage logs</li>
+  <li>VPS: 1 vCPU · 1.9 GB RAM · 38 GB disk — 3.00 USD/month · this page is hosted on GitHub Pages (free)</li>
+  <li>Paid model: deepseek-flash (the Hermes main model) — the rest runs on free tiers: groq · gemini · cloudflare · cerebras</li>
+  <li>Dec projection: 10.16 USD (346 THB) · the 3 USD/month target is not met (API alone is 5.31 USD)</li>
+  <li>Background jobs: 33 host cron entries (almost all LLM-free) + 7 Hermes cron jobs ≈ 0.69 USD/month</li>
+  <li>Automatic background review spent 0.78 USD in 7 days (27.8% of the total) — disabling it saves roughly 3.35 USD/month</li>
+  <li>A monthly cost script reports tokens · USD · THB · VPS · month-end projection and posts to Discord on the 1st and 15th</li>
+</ul></div>
 <h2 id="limits-en">Not Flawless Yet</h2>
 <div class="box"><ul>
-  <li><b>Small VPS</b> (1 vCPU / 1.9 GB RAM / 13 GB disk) — cannot run large local models or several heavy tasks in parallel</li>
+  <li><b>Small VPS</b> (1 vCPU / 1.9 GB RAM / 38 GB disk) — cannot run large local models or several heavy tasks in parallel</li>
   <li><b>API/quota reliance</b> — free/cheap providers can hit 401/429 limits (mitigated by cb.db failover, not immune)</li>
   <li><b>No native video/animation generation</b> or long-video viewing — still needs frontier models for that</li>
   <li><b>Self-hosted maintenance</b> — requires setup, monitoring and occasional debugging; not 1-click plug-and-play</li>
