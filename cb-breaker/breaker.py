@@ -40,6 +40,9 @@ DEFAULT_DB = os.environ.get("BREAKER_DB", os.path.expanduser("~/.breaker.db"))
 class Breaker:
     def __init__(self, db=DEFAULT_DB):
         self.db = db
+        if db != ":memory:":
+            d = os.path.dirname(os.path.abspath(db))
+            os.makedirs(d, exist_ok=True)
         self._init()
 
     def _conn(self):
@@ -100,7 +103,8 @@ class Breaker:
         out = []
         for name, state, until, fails, last_status, updated in rows:
             left = max(0, until - now)
-            out.append({"name": name, "state": state, "cooldown_left_s": left,
+            eff = "up" if (state == "down" and left == 0) else state
+            out.append({"name": name, "state": eff, "cooldown_left_s": left,
                         "fails": fails, "last_status": last_status, "updated": updated})
         return out
 
@@ -127,12 +131,16 @@ def main(argv):
         print("allow" if ok else "cooldown")
         return 0 if ok else 2
     if cmd == "fail":
+        if len(argv) < 2:
+            print("usage: breaker.py fail NAME [STATUS] [MSG]"); return 1
         name = argv[1]; status = argv[2] if len(argv) > 2 else 0
         msg = " ".join(argv[3:]) if len(argv) > 3 else ""
         until = b.failure(name, status, msg)
         print(f"{name} down until {until} (+{until - int(time.time())}s)")
         return 0
     if cmd == "ok":
+        if len(argv) < 2:
+            print("usage: breaker.py ok NAME"); return 1
         b.success(argv[1]); print("ok", argv[1]); return 0
     if cmd == "status":
         for r in b.status():

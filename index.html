@@ -65,6 +65,7 @@ details.fold table{margin-top:6px;}
 .thread .av.c1{background:#7cc4ff}.thread .av.c2{background:#f0b37e}.thread .av.c3{background:#c9a0ff}.thread .av.c4{background:#ff6b6b;color:#2a0505}
 .thread .c1{color:#7cc4ff}.thread .c2{color:#f0b37e}.thread .c3{color:#c9a0ff}.thread .c4{color:#ff9b9b}
 .takeaway{color:var(--blue2);font-size:14.5px;margin:-8px 0 12px;}
+@media (max-width:700px){table{display:block;overflow-x:auto;}}
 </style>
 <link rel="canonical" href="https://kazamakaden.github.io/agentka-hermes/">
 <meta property="og:title" content="Agent Ka — Hermes · Personal Agent on Hermes Agent">
@@ -79,7 +80,7 @@ details.fold table{margin-top:6px;}
 <header><div class="wrap">
   <div class="lang"><button id="bth" class="on" onclick="setLang('th')">ไทย</button><button id="ben" onclick="setLang('en')">English</button></div>
   <h1>Agent Ka — Hermes</h1>
-  <p>Personal Agent บน Hermes Agent — ทำงานจริง 24 ชม. ด้วยทีม 12 ที่นั่ง</p>
+  <p id="herosub">Personal Agent บน Hermes Agent — ทำงานจริง 24 ชม. ด้วยทีม 12 ที่นั่ง</p>
   <p style="margin-top:6px;font-size:13.5px">Open source: <a href="cb-breaker/">cb-breaker</a> — tiny SQLite API circuit breaker (Python · MIT)</p>
   <div class="creator">Created by Kamin Duangmala · สร้างโดย คามิน ดวงมาลา</div>
 </div></header>
@@ -512,7 +513,8 @@ Reply : A or B</pre>
 <footer>
   Agent Ka — Hermes · personal agent on Hermes Agent · Created by Kamin Duangmala (คามิน ดวงมาลา)<br>
   Fonts: FC Speedcraft (non-commercial, Fontcraft) · Teoran v1.06 (CC BY-SA 3.0, FontStruct) ·
-  static page · ไม่มีข้อมูลส่วนตัวหรือรหัส · no personal data or credentials
+  static page · ไม่มีข้อมูลส่วนตัวหรือรหัส · no personal data or credentials<br>
+  Source: <a href="https://github.com/kazamakaden/agentka-hermes">github.com/kazamakaden/agentka-hermes</a>
 </footer>
 </main>
 <script>
@@ -522,9 +524,26 @@ function setLang(l){
   document.getElementById('bth').classList.toggle('on', l==='th');
   document.getElementById('ben').classList.toggle('on', l==='en');
   document.documentElement.lang = l;
+  var hs = document.getElementById('herosub');
+  if (hs) hs.textContent = (l==='en')
+    ? 'Personal Agent on Hermes Agent — working 24/7 with a 12-seat team'
+    : 'Personal Agent บน Hermes Agent — ทำงานจริง 24 ชม. ด้วยทีม 12 ที่นั่ง';
   try{ localStorage.setItem('agentka_lang', l); }catch(e){}
 }
-try{ const s = localStorage.getItem('agentka_lang'); if(s==='en') setLang('en'); }catch(e){}
+function openHashTarget(){
+  var id = (location.hash || '').slice(1);
+  if (!id) return;
+  var el = document.getElementById(id);
+  if (el && el.tagName === 'DETAILS') el.open = true;
+  if (el && el.closest) { var d = el.closest('details'); if (d) d.open = true; }
+}
+document.addEventListener('click', function(ev){
+  var a = ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+  if (a) setTimeout(openHashTarget, 30);
+});
+window.addEventListener('hashchange', openHashTarget);
+try{ var q = new URLSearchParams(location.search).get('lang'); var s = q || localStorage.getItem('agentka_lang'); if (s==='en') setLang('en'); }catch(e){}
+setTimeout(openHashTarget, 100);
 </script>
 </body>
 </html>

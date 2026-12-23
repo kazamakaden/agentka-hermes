@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Changelog — Agent Ka — Hermes</title>
+<link rel="canonical" href="https://kazamakaden.github.io/agentka-hermes/changelog.html">
+<meta property="og:title" content="Agent Ka — Hermes · changelog.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kazamakaden.github.io/agentka-hermes/changelog.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230b1424%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2736%27 text-anchor=%27middle%27 fill=%27%239cc3ff%27%3EA%3C/text%3E%3C/svg%3E">
+
 <meta name="description" content="Changelog ของ Agent Ka — Hermes: อัปเดตสาธารณะรายเดือน พร้อมตัวเลขจริงจากระบบ (cost, eval)">
 <meta name="robots" content="index,follow">
 <link rel="alternate" type="text/plain" href="llms.txt" title="LLM summary">
@@ -26,6 +32,7 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding-top:14px;font-si
 .lang{display:flex;gap:6px;margin-bottom:14px;}
 .lang button{cursor:pointer;background:#0b1424;color:var(--blue2);border:1px solid var(--blue);padding:5px 12px;border-radius:999px;font-size:13px;}
 .lang button.on{background:linear-gradient(135deg,#4c8dff,#1b4fa8);color:#021024;font-weight:700;}
+@media (max-width:700px){table{display:block;overflow-x:auto;}}
 </style>
 </head>
 <body>
@@ -53,7 +60,6 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding-top:14px;font-si
 <h2>v0.2 — 23 ธ.ค. 2026</h2>
 <div class="box"><ul>
   <li>เพิ่มงานอัตโนมัติ 6 ตัว: <b>study_coach</b> · <b>life_vault</b> · <b>crm_lite</b> · <b>devlog</b> · <b>radar</b> · <b>replay_room</b></li>
-  <li>alerter: notify_router P0/P1/P2 + quiet hours · dead-man switch · skill telemetry · proof card รายเดือน</li>
   <li>กฎวิจัยสมดุล: ต้องมีจุดแข็ง / ข้อจำกัด / ฝ่ายเห็นต่าง + ระดับความมั่นใจ ทุกฉบับ</li>
   <li>เริ่ม 7-day burn-in (23–30 ธ.ค. 2026)</li>
 </ul></div>
@@ -92,7 +98,6 @@ Eval suite    : 18/18 passed</pre>
 <h2>v0.2 — 23 Dec 2026</h2>
 <div class="box"><ul>
   <li>Added 6 automations: <b>study_coach</b> · <b>life_vault</b> · <b>crm_lite</b> · <b>devlog</b> · <b>radar</b> · <b>replay_room</b></li>
-  <li>Alerting: notify_router P0/P1/P2 + quiet hours · dead-man switch · skill telemetry · monthly proof card</li>
   <li>Research balance rule: every report carries strengths / limitations / counterpoints + confidence level</li>
   <li>Started the 7-day burn-in (23–30 Dec 2026)</li>
 </ul></div>
@@ -115,7 +120,8 @@ Eval suite    : 18/18 passed</pre>
 <p class="muted">All numbers pulled directly from cost.db, money.db, bot_room.db and eval_ka.py</p>
 </div>
 
-<footer>Agent Ka — Hermes · Created by Kamin Duangmala (คามิน ดวงมาลา) · changelog updated on milestones / monthly</footer>
+<footer>Agent Ka — Hermes · Created by Kamin Duangmala (คามิน ดวงมาลา) · changelog updated on milestones / monthly · <a href="https://github.com/kazamakaden/agentka-hermes">GitHub</a>
+</footer>
 </main>
 <script>
 function setLang(l){
@@ -126,7 +132,7 @@ function setLang(l){
   document.documentElement.lang = l;
   try{ localStorage.setItem('agentka_lang', l); }catch(e){}
 }
-try{ const s = localStorage.getItem('agentka_lang'); if(s==='en') setLang('en'); }catch(e){}
+try{ var q = new URLSearchParams(location.search).get('lang'); var s = q || localStorage.getItem('agentka_lang'); if (s==='en') setLang('en'); }catch(e){}
 </script>
 </body>
 </html>
